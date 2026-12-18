@@ -1,6 +1,6 @@
 // The build derives the cache key from the full set of UI files.
-const key='gitbeam-tools-1773e3ad153e1678'
-const urls=['./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./app.js','./gitbeam.js']
+const key='gitbeam-tools-e79fee8489eed994'
+const urls=['./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./multipart.js','./app.js','./gitbeam.js']
 const absolute=path=>new URL(path,self.registration.scope)
 self.oninstall=e=>e.waitUntil((async()=>{
   const cache=await caches.open(key)
@@ -11,6 +11,9 @@ self.oninstall=e=>e.waitUntil((async()=>{
     const res=await fetch(fresh,{cache:'reload'})
     if(!res.ok)throw Error('Cannot refresh '+path)
     if(path.endsWith('/')&&!(await res.clone().text()).includes('id="gridOptions"'))throw Error('Stale navigation')
+    if(path==='./decoder/'&&!(await res.clone().text()).includes('id="importLink"'))throw Error('Stale decoder')
+    if(path==='./app.js'&&!(await res.clone().text()).includes('./multipart.js'))throw Error('Stale import controls')
+    if(path==='./gitbeam.js'&&!(await res.clone().text()).includes('if (receiver) return'))throw Error('Stale receiver')
     return [absolute(path),res]
   }))
   await Promise.all(items.map(([url,res])=>cache.put(url,res)))

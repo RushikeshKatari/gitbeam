@@ -210,3 +210,9 @@ aside>.line:first-child option{color:#fff;background:#35413b}
 @media(min-aspect-ratio:7/5) and (min-width:980px),(max-height:500px) and (min-aspect-ratio:7/5){
   .encoder aside>.line:first-child select{margin-inline:auto}
 }
+
+#importLink{margin:16px 0;font-size:14px}
+#importLink .line{gap:8px;margin-top:7px}
+#manifestLink{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:11px;font:inherit;font-size:16px;background:#fffef9;color:inherit}
+#loadParts{width:auto;padding:13px;font-size:14px}
+#status,#eta{overflow-wrap:anywhere}

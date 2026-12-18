@@ -49,8 +49,12 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <p id="intro"></p>
 
 <div id="gridOptions"><strong id="gridTitle"></strong></div>
-<input type="file" id="input" hidden>
+<input type="file" id="input" multiple hidden>
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
+<form id="importLink">
+<label for="manifestLink">Or paste a public GitHub transfer.json link</label>
+<div class="line"><input id="manifestLink" type="url" required placeholder="https://github.com/…" autocomplete="off"><button id="loadParts">Load parts</button></div>
+</form>
 <div id="options">
 <div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · 1 × 1 · up to 1 MiB</option><option value="live">Live · up to 128 MiB</option></select></div>
 </div>

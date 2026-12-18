@@ -13,7 +13,7 @@ You can use the hosted tools without installing anything. [Try the two-part samp
 | Turn a file into QR codes | [Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/) exports one GIF up to 1 MiB or streams files up to 128 MiB live. |
 | Publish a release in your README | Use the [CLI](#generate-readme-assets) for repeatable builds and multipart GIFs up to 128 MiB of input. |
 | Play an existing transfer | Paste the public GitBeam file link into [Player](https://rushikeshkatari.github.io/gitbeam/player/). |
-| Recover a file | [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) scans a screen or opens a complete single GIF. |
+| Recover a file | [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) scans a screen or opens one or more GIFs. |
 | Integrate GitBeam into your app | Install the [browser library](#browser-library) from GitHub. |
 
 [Encoder prompt](#encoder-prompt) · [How to use Player](#how-to-use-player) · [How to use Decoder](#how-to-use-decoder)
@@ -119,7 +119,12 @@ Player accepts public GitHub file links, raw GitHub URLs and GitHub Pages links.
 3. If progress stalls, slow down playback or try a smaller grid. To take a break, pause the camera and resume in the same browser.
 4. Wait for **SHA-256 matched**, then select **Save file** to download the original directly. Check the source before opening the recovered file. Select **Start over** to clear the saved scan after saving.
 
-**Using one device?** Choose **Open a GIF** in Decoder and select a complete single GIF. If a transfer has multiple parts, use Player and the camera instead.
+**Using one device?** Open [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) and choose either method.
+
+- **Open GIFs** accepts a single GIF or multiple numbered parts together. You can also drop files or add more parts later. Include the local `transfer.json` to check individual GIF hashes and see which part is missing. A local manifest alone cannot grant access to neighboring files.
+- **Load parts** takes a public GitHub or GitHub Pages `transfer.json` link. Decoder downloads and checks one GIF at a time, then advances automatically. If a download fails, select **Load parts** again to retry.
+
+Keep this tab open. File import progress lasts until you reload or choose **Start over**. Once the original SHA-256 matches, select **Save file**. Only open files from trusted sources.
 
 ## Large transfers and resume
 
