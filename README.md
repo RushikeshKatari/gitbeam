@@ -36,7 +36,7 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "<release-file
 - **Single GIF** — Paste its GitHub file page or raw URL. You can also open a local GitBeam GIF.
 - **Multiple GIFs** — Paste the link to `transfer.json`, the GitHub transfer directory, or a numbered part beside its manifest. The player verifies each listed GIF, plays the parts in order and repeats automatically. Prefer the manifest link so missing parts are reported.
 - **Share** — Click **Copy README link** for a Markdown button or **Copy player link** for a prefilled player. Recipients choose **Load and play**. A commit-pinned link keeps the transfer tied to a specific release.
-- **Offline** — Wait for the transfer to show **Offline ready** before disconnecting. Keep the tab open. Multipart GIFs are stored locally. Use **Clear transfer** to remove the active transfer's cached parts.
+- **Offline** — Wait for the transfer to show **Offline ready** before disconnecting. Switch between Encoder, Player and Decoder in the same browser tab to restore your transfer, speed and frame. GIFs, including locally opened ones, are cached on the device when storage is available. Use **Clear transfer** to remove the active transfer and its cached parts.
 
 The player accepts public `github.com` repository links, `raw.githubusercontent.com` and `*.github.io` URLs. Private files, release asset links and authentication tokens are unsupported. The source must already contain GitBeam QR data. For an ordinary app file, use the [encoder](https://rushikeshkatari.github.io/gitbeam/encoder/).
 

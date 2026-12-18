@@ -1,10 +1,28 @@
-const key='gitbeam-tools-5'
+// The build derives the cache key from the full set of UI files.
+const key='gitbeam-tools-dd440d8b481a32b3'
 const urls=['./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./app.js','./gitbeam.js']
-self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(urls)).then(()=>self.skipWaiting()))
+const absolute=path=>new URL(path,self.registration.scope)
+self.oninstall=e=>e.waitUntil((async()=>{
+  const cache=await caches.open(key)
+  // Bypass both old HTTP cache entries and host-side cached directory pages.
+  const items=await Promise.all(urls.map(async path=>{
+    const fresh=absolute(path)
+    fresh.searchParams.set('build',key)
+    const res=await fetch(fresh,{cache:'reload'})
+    if(!res.ok)throw Error('Cannot refresh '+path)
+    if(path.endsWith('/')&&!(await res.clone().text()).includes('href="player/"'))throw Error('Stale navigation')
+    return [absolute(path),res]
+  }))
+  await Promise.all(items.map(([url,res])=>cache.put(url,res)))
+  await self.skipWaiting()
+})())
 self.onactivate=e=>e.waitUntil((async()=>{
-  for(const k of await caches.keys())if(k.startsWith('gitbeam-tools-')&&k!==key)await caches.delete(k)
   await self.clients.claim()
+  for(const k of await caches.keys())if(k.startsWith('gitbeam-tools-')&&k!==key)await caches.delete(k)
 })())
 self.onfetch=e=>{
-  if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(caches.open(key).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))
+  const url=new URL(e.request.url)
+  if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return
+  if(url.pathname.endsWith('/index.html'))url.pathname=url.pathname.slice(0,-10)
+  e.respondWith(caches.open(key).then(async c=>(await c.match(url,{ignoreSearch:true}))||fetch(e.request)))
 }
