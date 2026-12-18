@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="./">
+<title>GitBeam · Offline file transfer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><i></i>GitBeam</a><nav><a id="enc" href="encoder/">Encoder</a><a id="dec" href="decoder/">Decoder</a></nav><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Developer docs ↗</a></header>
+<main>
+<section>
+<small id="tag"></small>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<button id="camera" hidden>Start camera</button>
+<input type="file" id="input" hidden>
+<button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
+<div class="line" id="speed"><label for="fps">Playback speed</label><select id="fps"><option value="3">3 fps · Slow</option><option selected value="5">5 fps · Standard</option><option value="8">8 fps · Fast</option></select></div>
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="status" role="status"></p>
+<a id="download" class="button" hidden>Download GIF ↓</a>
+<button id="reset" hidden>Start over</button>
+</section>
+<aside>
+<div class="line"><small id="caption"></small><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
+<div id="screen">
+<img id="image" hidden alt="Four animated GitBeam QR codes">
+<video id="video" playsinline muted hidden></video>
+<div id="empty"><i></i><strong id="message">Camera off</strong></div>
+</div>
+<div class="line"><span id="details"></span><a id="other"></a></div>
+</aside>
+</main>
+<footer><span id="offline">Checking offline access…</span><span>Files stay on this device</span><a href="https://github.com/RushikeshKatari/gitbeam">GitHub ↗</a></footer>
+<script type="module" src="app.js"></script>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "@rushikeshkatari/gitbeam",
+  "version": "0.1.0",
+  "description": "Browser library for offline transfers with four QR codes",
+  "private": true,
+  "type": "module",
+  "exports": "./docs/gitbeam.js",
+  "main": "./docs/gitbeam.js",
+  "files": ["docs/gitbeam.js", "LICENSE", "THIRD_PARTY.txt"],
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "github:RushikeshKatari/gitbeam"
+}
