@@ -6,36 +6,48 @@
 <title>GitBeam · Offline file transfer</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><i></i>GitBeam</a><nav aria-label="GitBeam tools"><a id="enc" href="encoder/">Encoder</a><a id="play" href="player/">Player</a><a id="dec" href="decoder/">Decoder</a></nav><button id="promptOpen" aria-haspopup="dialog">Copy developer prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Developer docs ↗</a></header>
+<header><a class="brand" href="./"><i></i>GitBeam</a><nav aria-label="GitBeam tools"><a id="enc" href="encoder/">Encoder</a><a id="play" href="player/">Player</a><a id="dec" href="decoder/">Decoder</a></nav><div class="tools"><button id="promptOpen" aria-haspopup="dialog">Encoder prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Docs ↗</a></div></header>
 <dialog id="promptBox" aria-labelledby="promptTitle">
 <div class="line"><small>GITBEAM / DEVELOPERS</small><button id="closePrompt" aria-label="Close prompt">×</button></div>
 <h2 id="promptTitle">Add GitBeam to your README</h2>
 <p>Paste this prompt into your coding assistant with your release project open. It generates the GIFs and prepares your README.</p>
-<textarea readonly id="instructions" aria-label="Developer prompt">Add a GitBeam offline download section to this repository's README.
+<textarea readonly id="instructions" aria-label="Encoder prompt">Prepare this project's public release for GitBeam. Identify the intended
+release artifact using the documented build. Ask if the file or permission
+to distribute it is unclear. Never encode secrets, signing keys or private
+builds. Anyone with the GIFs can recover their contents.
 
-1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 128 MiB or the filename exceeds 66 UTF-8 bytes.
+Check that the file is 1 byte to 128 MiB and its filename is at most 66
+UTF-8 bytes. With Node.js 22+, Git and npm, substitute real paths and run
+the command once. Store all encoded assets under gitbeam/&lt;version>/ in
+the project root. Replace &lt;version> with a new release name. Keep the
+original file outside gitbeam/. Decoder must save the original directly.
 
-2. With Node.js 22+ and npm, run this command, replacing both path placeholders with the actual paths. Choose a fresh versioned output directory inside the repository, preferably under its existing static site root.
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.5.0 gitbeam "&lt;release-file>" "gitbeam/&lt;version>"
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "&lt;release-file>" "&lt;new-output-directory>"
+Verify the original size and SHA-256 against transfer.json and verify
+each GIF checksum. Keep the numbered GIFs and manifest together. Check
+the generated size before publishing. Large transfers can exceed hosting limits.
 
-3. Check the output size and repository limits before publishing. A 100 MB app can generate over a gigabyte of GIFs. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
-
-4. Add or replace only the block between &lt;!-- gitbeam:start --> and &lt;!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
-- One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
-- Multiple GIFs: keep transfer.json and all numbered parts together. For a public repository, form the manifest URL from the real repository, ref and path, then use [Start Transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=ENCODED_URL) with ENCODED_URL replaced by encodeURIComponent(manifestURL). The reader selects Load and play. No separate hosting is necessary. Never embed credentials or invent a live URL. For a private repository, ask before any publication.
-- Explain that users should load the sender and decoder online, wait for offline readiness, then scan the full grid with the same decoder session until verified. For manual parts, open each in order and revisit any missed parts. Include [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam).
-
-5. Preview the README, verify the links and test recovery against the original SHA-256 where possible. Report any untested steps. Review the diff. Commit and push only the intended README and transfer assets if I have authorized publishing to this repository. Otherwise show me the changes first. Ask before enabling new hosting or changing visibility.</textarea>
+In this project's README.md, add or update only the GitBeam section.
+Keep a visible GitBeam file link to the public GIF for a single file or
+transfer.json for multiple parts. Also include a prefilled Player link,
+the Decoder link, release name, size, SHA-256 and GitBeam credit.
+Build the Player link by appending encodeURIComponent(fileURL) to
+https://rushikeshkatari.github.io/gitbeam/player/#url=
+Use https://rushikeshkatari.github.io/gitbeam/decoder/ for receiving.
+Follow the example at https://github.com/RushikeshKatari/gitbeam#copyable-readme-example
+Use the actual repository, ref and paths. Preserve unrelated work.
+Show the diff and publish only if authorized. Report any unverified links.</textarea>
 <button id="copyPrompt">Copy prompt</button>
 <div class="line"><span id="copyStatus" role="status"></span><a href="https://github.com/RushikeshKatari/gitbeam#developers">CLI guide ↗</a></div>
 </dialog>
+
 <main>
 <section>
 <small id="tag"></small>
 <h1 id="title"></h1>
 <p id="intro"></p>
-<button id="camera" hidden>Start camera</button>
+
 <input type="file" id="input" hidden>
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
 <div id="options">
@@ -45,13 +57,13 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "&lt;release-f
 <div class="line" id="speed"><label for="fps">Playback speed</label><select id="fps"><option value="3">3 fps · Slow</option><option selected value="5">5 fps · Standard</option><option value="8">8 fps · Fast</option></select></div>
 <progress id="progress" max="1" value="0" hidden></progress>
 <div id="playback" hidden>
-<button id="pauseLive">Pause transfer</button>
+
 <label>Frame <input id="seek" type="range" min="1" value="1"></label>
 <form id="jump"><input id="target" type="number" min="1" placeholder="Frame #" aria-label="Go to frame number" required><button type="submit">Go</button></form>
 </div>
 <div id="eta" aria-live="off"></div>
 <p id="status" role="status"></p>
-<a id="download" class="button" hidden>Download GIF ↓</a>
+
 <p id="persistence" hidden></p>
 <button id="reset" hidden>Start over</button>
 </section>
@@ -68,6 +80,12 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "&lt;release-f
 <label id="zoom">Size <input type="range" id="scale" min="45" max="100" value="100"><output id="percent">100%</output></label>
 </aside>
 </main>
+<div class="dock" role="group" aria-label="Transfer actions">
+<button id="camera" hidden>Start camera</button>
+<a id="folder" class="button" download="gitbeam.zip" hidden>Save gitbeam.zip ↓</a>
+<a id="download" class="button" hidden>Download GIF ↓</a>
+<button id="pauseLive" hidden>Pause transfer</button>
+</div>
 <footer><span id="offline">Checking offline access…</span><span>Files stay on this device</span><a href="https://github.com/RushikeshKatari/gitbeam">GitHub ↗</a></footer>
 <script type="module" src="app.js"></script>
 </html>
