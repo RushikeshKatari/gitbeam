@@ -11,13 +11,13 @@ Copy the block below using the copy button in its top-right corner. Paste it int
 ```text
 Add a GitBeam offline download section to this repository's README.
 
-1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 10 MiB or the filename exceeds 66 UTF-8 bytes.
+1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 128 MiB or the filename exceeds 66 UTF-8 bytes.
 
 2. With Node.js 22+ and npm, run this command, replacing both path placeholders with the actual paths. Choose a fresh versioned output directory inside the repository, preferably under its existing static site root.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "<release-file>" "<new-output-directory>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "<release-file>" "<new-output-directory>"
 
-3. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
+3. Check the output size and repository limits before publishing. A 100 MB app can generate over a gigabyte of GIFs. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
 
 4. Add or replace only the block between <!-- gitbeam:start --> and <!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
 - One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
@@ -38,6 +38,16 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "<release-file
 
 **Try it on one device** — Download the sample GIF from the encoder, switch to Decoder and select **Open a GIF**.
 
+## Large transfers and resume
+
+For a 100 MB file, choose **Live** on the encoder and use the **5 × 5** grid. You do not need to split the file. At 5 fps a full loop takes about 58 minutes for 100,000,000 bytes. Actual transfer time varies. Keep both screens awake, use power if possible, and try a small file first.
+
+- **Sender** — Pause and resume, drag the slider or enter a frame number. After a reload, select the same file and grid in the same browser to resume. The estimate refers to one loop. The sender cannot see the receiver's progress.
+- **Receiver** — Pause the camera whenever needed. The decoder saves one scan in IndexedDB and restores it on return. If packets are missing, replay from the first incomplete frame shown on the decoder. Keep the same grid. The time estimate is based on new packets received.
+- **Privacy** — File data stays in this browser until you choose **Start over** or clear site data. Save your verified download first. Private browsing, storage limits and browser cleanup can interrupt resume. Use one decoder tab and allow extra free storage on both devices.
+- **Compatibility** — Update both pages online before using the new large-file format. Files up to 10 MiB retain the previous wire format. Larger transfers require v0.4.0 or later. The original Snake scanner remains separate.
+- **Hosting** — A 100 MB release can produce more than a gigabyte of GIFs. Prefer live transfer when both screens are available. Check storage and hosting limits before uploading a large generated directory.
+
 ## Developers
 
 ### Generate README assets
@@ -45,23 +55,23 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "<release-file
 Use Node.js 22 or newer with Git and npm. Replace the sample paths with your **public** release file and a new directory. The command writes local files and never pushes to GitHub.
 
 ```sh
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "build/app.apk" "docs/gitbeam/v1"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "build/app.apk" "docs/gitbeam/v1"
 ```
 
-The generator writes a 5 × 5 transfer at 5 fps, up to 96 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 10 MiB. The optional third argument sets the maximum frames per GIF from 1 through 96.
+The generator writes a 5 × 5 transfer at 5 fps, up to 96 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 96.
 
 - **One GIF** — Embed `![Scan this GitBeam grid](docs/gitbeam/v1/part-001.gif)` directly in your root README.
 - **Multiple GIFs** — Publish the generated directory on an HTTPS static site. For a project using Pages from `docs/`, link to `https://OWNER.github.io/REPO/gitbeam/v1/` after checking the deployed URL. Use your actual owner and repository. A GitHub file preview cannot run the player.
 - **No hosting** — Link to the GIFs in order. Display one at a time and keep the same camera session open. Importing a single partial GIF cannot recover the full file.
 
-The player loads and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and phone memory before publishing.
+The player saves verified GIFs in the sender browser cache and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and available browser storage before publishing. Use **Clear cached GIFs** to remove the stored copies.
 
 ### Browser library
 
 Install the browser package directly from this repository with Git and npm.
 
 ```sh
-npm install github:RushikeshKatari/gitbeam#v0.3.0
+npm install github:RushikeshKatari/gitbeam#v0.4.0
 ```
 
 Use a browser bundler such as Vite. This example runs on HTTPS or localhost.
@@ -96,8 +106,8 @@ Commit the downloaded GIF to your project, then add the following Markdown using
 
 ### Limits and privacy
 
-- Live display supports 1 byte through 10 MiB. Single GIF export in the browser supports 1 byte through 1 MiB. The CLI splits larger transfers into multiple GIFs. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
-- The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode retains the input in memory and generates frames on demand.
+- Live display supports 1 byte through 128 MiB. Single GIF export in the browser supports 1 byte through 1 MiB. The CLI splits larger transfers into multiple GIFs. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
+- The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode hashes in 1 MiB slices and generates frames on demand.
 - The tools process files locally. The GIF contains the file and filename in recoverable form. Anyone who sees it can copy it. There is no encryption.
 - The SHA-256 check detects corruption. The sender supplies the digest, so only open files from sources you trust.
 - Offline access depends on browser storage. Clearing site data requires another online visit.

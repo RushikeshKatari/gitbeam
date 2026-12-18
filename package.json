@@ -1,6 +1,6 @@
 {
   "name": "@rushikeshkatari/gitbeam",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Browser library for offline transfers with 5x5 and 2x2 QR grids",
   "private": true,
   "type": "module",

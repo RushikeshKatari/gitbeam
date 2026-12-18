@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import{readFile as v,writeFile as p,stat as f,mkdir as S,rename as k,mkdtemp as C,rm as F}from"node:fs/promises";import{basename as O,dirname as g,resolve as B,join as n}from"node:path";import{createHash as E}from"node:crypto";import{encodeParts as H}from"./docs/gitbeam.js";function U(t,o){return`<!doctype html>
+import{openAsBlob as y}from"node:fs";import{writeFile as m,stat as h,mkdir as x,rename as k,mkdtemp as S,rm as v}from"node:fs/promises";import{basename as C,dirname as g,resolve as R,join as s}from"node:path";import{createHash as U}from"node:crypto";import{encodeParts as O,fileHash as j}from"./docs/gitbeam.js";function B(e,i){return`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GitBeam transfer</title>
 <style>
@@ -12,42 +12,64 @@ button:disabled{opacity:.6}small{max-width:95vw;overflow-wrap:anywhere}
 <main><strong id="label" role="status">Loading transfer\u2026</strong>
 <img alt="5 by 5 GitBeam transfer" hidden>
 <div><button disabled>Pause</button> <a href="https://rushikeshkatari.github.io/gitbeam/decoder/" target="_blank" rel="noopener">Open decoder \u2197</a></div>
-<small>SHA-256 ${o}</small><small>Powered by GitBeam by Rushikesh Katari</small></main>
+<button id="clear">Clear cached GIFs</button><small>SHA-256 ${i}</small><small>Powered by GitBeam by Rushikesh Katari</small></main>
 <script>
-const parts=${JSON.stringify(t)}, img=document.querySelector('img'),label=document.querySelector('strong'),button=document.querySelector('button')
-let index=0,timer,paused=false
-function next(){
+const parts=${JSON.stringify(e)}, img=document.querySelector('img'),label=document.querySelector('strong'),button=document.querySelector('button')
+const key='gitbeam-player-${i}-'+parts[0].sha256
+let index=0,timer,paused=false,cache,url,cleared=false
+const position=()=>{try{return Number(localStorage.getItem(key))||0}catch{return 0}}
+const fail=()=>{if(!cleared)label.textContent='Could not load parts. Check HTTPS, storage space and the GIF files.'}
+async function next(){
   clearTimeout(timer)
   const part=parts[index]
+  const response=await cache.match(part.file)
+  if(!response)throw Error()
+  const blob=await response.blob()
+  if(cleared)return
+  if(url)URL.revokeObjectURL(url)
+  url=URL.createObjectURL(blob)
+  try{localStorage.setItem(key,String(index))}catch{}
   label.textContent='Part '+(index+1)+' of '+parts.length+' \xB7 Offline ready'
   img.onload=()=>{
-    if(!paused)timer=setTimeout(()=>{index=(index+1)%parts.length;next()},part.frames*200+350)
+    if(!paused&&parts.length>1)timer=setTimeout(()=>{index=(index+1)%parts.length;next().catch(fail)},part.frames*200+350)
   }
   img.hidden=false
-  img.src=part.url
+  img.src=url
 }
 button.onclick=()=>{
   paused=!paused
   clearTimeout(timer)
   button.textContent=paused?'Resume switching':'Hold this part'
-  if(!paused)next()
+  if(!paused)next().catch(fail)
+}
+document.querySelector('#clear').onclick=async()=>{
+  if(!confirm('Remove this transfer from browser storage?'))return
+  cleared=true;clearTimeout(timer)
+  if(url)URL.revokeObjectURL(url)
+  await caches.delete(key)
+  try{localStorage.removeItem(key)}catch{}
+  img.hidden=true;button.disabled=true;label.textContent='Cleared. Reload to prepare again.'
 }
 async function prepare(){
+  cache=await caches.open(key)
   for(const [i,part] of parts.entries()){
-    label.textContent='Loading part '+(i+1)+' of '+parts.length
-    const res=await fetch(part.file)
+    if(cleared)return
+    label.textContent='Checking part '+(i+1)+' of '+parts.length
+    const res=await cache.match(part.file)||await fetch(part.file)
     if(!res.ok)throw Error()
     const bytes=await res.arrayBuffer()
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
-    if(hash!==part.sha256)throw Error()
-    part.url=URL.createObjectURL(new Blob([bytes],{type:'image/gif'}))
+    if(hash!==part.sha256){await cache.delete(part.file);throw Error()}
+    if(!cleared)await cache.put(part.file,new Response(bytes,{headers:{'Content-Type':'image/gif'}}))
   }
+  if(cleared)return
+  index=position()%parts.length
   button.disabled=false
   button.hidden=parts.length===1
   button.textContent='Hold this part'
-  next()
+  await next()
 }
-prepare().catch(()=>label.textContent='Could not verify the GIFs. Open this page over HTTPS and reload with all parts available.')
-</script></html>`}const b=t=>E("sha256").update(t).digest("hex");async function A(){const[t,o="gitbeam-transfer",w="96",...y]=process.argv.slice(2);if(!t||t==="--help"||y.length){console.log("Usage: gitbeam <release-file> [new-output-directory] [frames-per-GIF, 1\u201396]"),t!=="--help"&&(process.exitCode=1);return}const i=Number(w);if(!Number.isInteger(i)||i<1||i>96)throw Error("Use 1\u201396 frames per GIF.");const s=await f(t);if(!s.isFile()||s.size<1||s.size>10485760)throw Error("Use a file from 1 byte through 10 MiB.");const r=B(o);if(await f(r).then(()=>!0,e=>{if(e.code!=="ENOENT")throw e;return!1}))throw Error("Output exists. Choose a new folder.");const l=await v(t),d=b(l),u=O(t),x=new File([l],u);await S(g(r),{recursive:!0});const a=await C(n(g(r),".gitbeam-"));try{const e=[];for await(const h of H(x,{maxFrames:i})){const c="part-"+String(e.length+1).padStart(3,"0")+".gif",m=new Uint8Array(await h.gif.arrayBuffer());await p(n(a,c),m),e.push({file:c,frames:h.length,sha256:b(m)}),console.log(c,m.length,"bytes")}await p(n(a,"index.html"),U(e,d)),await p(n(a,"transfer.json"),JSON.stringify({name:u,bytes:l.length,sha256:d,parts:e},null,2)+`
+prepare().catch(fail)
+</script></html>`}const E=e=>U("sha256").update(e).digest("hex");async function H(){const[e,i="gitbeam-transfer",b="96",...w]=process.argv.slice(2);if(!e||e==="--help"||w.length){console.log("Usage: gitbeam <release-file> [new-output-directory] [frames-per-GIF, 1\u201396]"),e!=="--help"&&(process.exitCode=1);return}const n=Number(b);if(!Number.isInteger(n)||n<1||n>96)throw Error("Use 1\u201396 frames per GIF.");const o=await h(e);if(!o.isFile()||o.size<1||o.size>134217728)throw Error("Use a file from 1 byte through 128 MiB.");const r=R(i);if(await h(r).then(()=>!0,t=>{if(t.code!=="ENOENT")throw t;return!1}))throw Error("Output exists. Choose a new folder.");const p=C(e),l=await y(e);Object.defineProperty(l,"name",{value:p});const c=Buffer.from(await j(l)).toString("hex");await x(g(r),{recursive:!0});const a=await S(s(g(r),".gitbeam-"));try{const t=[];for await(const u of O(l,{maxFrames:n})){const d="part-"+String(t.length+1).padStart(3,"0")+".gif",f=new Uint8Array(await u.gif.arrayBuffer());await m(s(a,d),f),t.push({file:d,frames:u.length,sha256:E(f)}),console.log(d,f.length,"bytes")}await m(s(a,"index.html"),B(t,c)),await m(s(a,"transfer.json"),JSON.stringify({name:p,bytes:o.size,sha256:c,parts:t},null,2)+`
 `),await k(a,r),console.log("Created",r,`
-SHA-256`,d)}finally{await F(a,{recursive:!0,force:!0})}}A().catch(t=>{console.error(t.message),process.exitCode=1});
+SHA-256`,c)}finally{await v(a,{recursive:!0,force:!0})}}H().catch(e=>{console.error(e.message),process.exitCode=1});

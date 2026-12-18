@@ -1,4 +1,4 @@
-const key='gitbeam-tools-3'
+const key='gitbeam-tools-4'
 const urls=['./','./encoder/','./decoder/','./style.css','./live.js','./app.js','./gitbeam.js']
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(urls)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{

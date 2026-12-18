@@ -13,13 +13,13 @@
 <p>Paste this prompt into your coding assistant with your release project open. It generates the GIFs and prepares your README.</p>
 <textarea readonly id="instructions" aria-label="Developer prompt">Add a GitBeam offline download section to this repository's README.
 
-1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 10 MiB or the filename exceeds 66 UTF-8 bytes.
+1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 128 MiB or the filename exceeds 66 UTF-8 bytes.
 
 2. With Node.js 22+ and npm, run this command, replacing both path placeholders with the actual paths. Choose a fresh versioned output directory inside the repository, preferably under its existing static site root.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "&lt;release-file>" "&lt;new-output-directory>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "&lt;release-file>" "&lt;new-output-directory>"
 
-3. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
+3. Check the output size and repository limits before publishing. A 100 MB app can generate over a gigabyte of GIFs. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
 
 4. Add or replace only the block between &lt;!-- gitbeam:start --> and &lt;!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
 - One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
@@ -40,12 +40,19 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "&lt;release-f
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
 <div id="options">
 <div class="line"><label for="grid">QR grid</label><select id="grid"><option value="5">5 × 5 · 25 codes</option><option value="2">2 × 2 · 4 codes</option></select></div>
-<div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · up to 1 MiB</option><option value="live">Live · up to 10 MiB</option></select></div>
+<div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · up to 1 MiB</option><option value="live">Live · up to 128 MiB</option></select></div>
 </div>
 <div class="line" id="speed"><label for="fps">Playback speed</label><select id="fps"><option value="3">3 fps · Slow</option><option selected value="5">5 fps · Standard</option><option value="8">8 fps · Fast</option></select></div>
 <progress id="progress" max="1" value="0" hidden></progress>
+<div id="playback" hidden>
+<button id="pauseLive">Pause transfer</button>
+<label>Frame <input id="seek" type="range" min="1" value="1"></label>
+<form id="jump"><input id="target" type="number" min="1" placeholder="Frame #" aria-label="Go to frame number" required><button type="submit">Go</button></form>
+</div>
+<div id="eta" aria-live="off"></div>
 <p id="status" role="status"></p>
 <a id="download" class="button" hidden>Download GIF ↓</a>
+<p id="persistence" hidden></p>
 <button id="reset" hidden>Start over</button>
 </section>
 <aside>
