@@ -23,7 +23,7 @@ the command once. Store all encoded assets under gitbeam/&lt;version>/ in
 the project root. Replace &lt;version> with a new release name. Keep the
 original file outside gitbeam/. Decoder must save the original directly.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "&lt;release-file>" "gitbeam/&lt;version>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.1 gitbeam "&lt;release-file>" "gitbeam/&lt;version>"
 
 Verify the original size and SHA-256 against transfer.json and verify
 each GIF checksum. Keep the numbered GIFs and manifest together. Check
@@ -48,13 +48,13 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <small id="tag">02 / PLAYER</small>
 <h1>Play QR codes</h1>
 <p>Paste a public GitHub link to a GitBeam GIF or <code>transfer.json</code>. Scan the grid with the decoder on another device.</p>
+<div id="gridOptions"><strong id="gridTitle"></strong></div>
 <form id="source">
 <label for="link">GitHub file link</label>
 <input id="link" type="url" required spellcheck="false" autocomplete="off" placeholder="https://github.com/owner/repo/blob/…" maxlength="2048">
 
 </form>
 <div class="line" id="examples"><button id="demo">Try a sample</button><button id="local">Open local GIF</button><input id="file" type="file" accept=".gif,image/gif" hidden></div>
-<div class="line"><label for="displayGrid">Playback grid</label><select id="displayGrid"><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option><option value="original" hidden>Original grid</option></select></div>
 <p id="status" role="status">Use the original file. Screenshots cannot carry an animation.</p>
 <div id="actions" hidden>
 <div class="line"><button id="copy">Copy player link</button><button id="markdown">Copy README link</button></div>
@@ -63,7 +63,7 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 </div>
 </section>
 <aside>
-<div class="line"><small id="caption">QR PLAYER</small><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
+<div class="line"><small id="caption">QR PLAYER</small><select id="displayGrid"><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option><option value="original" hidden>Original</option></select><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
 <div id="screen">
 <canvas id="live" aria-label="GitBeam QR animation" hidden></canvas>
 <div id="empty"><i></i><strong>Ready for a link</strong></div>

@@ -22,7 +22,7 @@ You can use the hosted tools without installing anything. [Try the two-part samp
 
 Keep **encoded assets only** in the project’s `gitbeam/` folder. Decoder saves the recovered file directly with its original filename.
 
-- **Browser Encoder** — Choose **Save gitbeam.zip** and extract it to get `gitbeam/<filename>.gitbeam.gif`. Choose **GIF only** for a single download. Link to the extracted GIF in your README. Extract the GIF before opening it in Player or Decoder.
+- **Browser Encoder** — Choose a **Display grid** from 1 × 1 to 5 × 5. The saved GIF always contains one code per frame. Choose **Save gitbeam.zip** and extract it to get `gitbeam/<filename>.gitbeam.gif`. Choose **GIF only** for a single download. Link to the extracted GIF in your README. Extract the GIF before opening it in Player or Decoder.
 - **Command line** — Omit the output directory to create `gitbeam/`. For multiple releases, pass a fresh path such as `gitbeam/v1`. Existing directories are protected from overwrites.
 - **Live mode** — Frames appear on screen without creating files.
 
@@ -83,7 +83,7 @@ the command once. Store all encoded assets under gitbeam/<version>/ in
 the project root. Replace <version> with a new release name. Keep the
 original file outside gitbeam/. Decoder must save the original directly.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "<release-file>" "gitbeam/<version>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.1 gitbeam "<release-file>" "gitbeam/<version>"
 
 Verify the original size and SHA-256 against transfer.json and verify
 each GIF checksum. Keep the numbered GIFs and manifest together. Check
@@ -107,7 +107,7 @@ Show the diff and publish only if authorized. Report any unverified links.
 
 1. On the sending screen, open the project's **Start transfer** link. Alternatively, copy its **GitBeam file** URL into [Player](https://rushikeshkatari.github.io/gitbeam/player/).
 2. Choose **Load and play**. For a single GIF you can also choose **Open local GIF**. For multiple GIFs, load the public `transfer.json` link so Player can verify the parts and switch between them automatically.
-3. Choose **Playback grid** from 1 × 1 through 5 × 5. Smaller grids give the camera larger codes. Switch anytime without regenerating the GIF. Older grids keep their original layout. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
+3. Choose **Playback grid** from 1 × 1 through 5 × 5. Smaller grids give the camera larger codes. Switch anytime without regenerating the GIF. Older 2 × 2 and 5 × 5 GitBeam GIFs can also switch grids. Use the selector beside the expand button even in full screen. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
 4. Use the timeline to replay missed frames. Slow playback to **0.5×** if the phone struggles to scan. Use **Clear transfer** when finished to remove the active transfer's cached GIFs.
 
 Player accepts public GitHub file links, raw GitHub URLs and GitHub Pages links. Private files, access tokens and release asset links are unsupported. Use [Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/) first for an ordinary APK, ZIP or other file.
@@ -138,7 +138,7 @@ For a 100 MB file, choose **Live** on the encoder and use the **5 × 5** grid. Y
 Use Node.js 22 or newer with Git and npm. Replace the sample paths with your **public** release file and a new directory. The command writes local files and never pushes to GitHub.
 
 ```sh
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "build/app.apk" "gitbeam/v1"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.1 gitbeam "build/app.apk" "gitbeam/v1"
 ```
 
 The generator writes one QR per frame at 5 fps, up to 2,400 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 2,400. Direct GIF embeds and the standalone HTML show one code at a time. Link to GitBeam Player for adjustable grids.
@@ -154,7 +154,7 @@ The self-hosted player saves verified GIFs in the sender browser cache and check
 Install the browser package directly from this repository with Git and npm.
 
 ```sh
-npm install github:RushikeshKatari/gitbeam#v0.6.0
+npm install github:RushikeshKatari/gitbeam#v0.6.1
 ```
 
 Use a browser bundler such as Vite. This example runs on HTTPS or localhost.
@@ -172,7 +172,7 @@ For a plain HTML page, download [gitbeam.js](docs/gitbeam.js) alongside your app
 
 | Browser API | Result |
 | --- | --- |
-| `encode(file, { grid, fps, onProgress })` | Promise of a GIF Blob. Use grid 1 (default) for flexible playback or 2 and 5 for fixed legacy layouts. Speed is 1–10 fps, default 5. |
+| `encode(file, { grid, fps, onProgress })` | Promise of a GIF Blob. Use grid 1 (default) for flexible playback or 2 and 5 for legacy storage layouts. Speed is 1–10 fps, default 5. |
 | `frames(file, { grid: 5 })` | Async iterable for one live loop. Each frame has pixels (0 white, 1 black), width, frame number and count. |
 | `decode(gif, { onProgress })` | Promise of the recovered File. Both progress callbacks receive a fraction from 0 to 1. |
 | `new Receiver()` | One receiver per camera transfer. Call `receiver.scan(video)` on video frames while the camera is playing. |

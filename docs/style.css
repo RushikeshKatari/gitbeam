@@ -198,3 +198,15 @@ body:has(aside.large){overflow:hidden}
   .player .large #controls{position:absolute;left:8px;width:calc((100vw - 100dvh)/2 - 16px)}
   .player .large #controls .line{flex-wrap:wrap;justify-content:center}
 }
+#gridOptions{margin:16px 0 20px;font-size:14px}
+.gridChoices{display:flex;gap:4px;margin-top:8px}
+.gridChoices button{flex:1;min-width:0;padding:12px 0;font-size:14px;border:1px solid #afb7aa;border-radius:10px;background:#fffef9}
+.gridChoices button[aria-pressed=true]{color:#fff;background:#1d2420;border-color:#1d2420}
+.gridChoices button:hover:not(:disabled){border-color:#da561f}
+aside>.line:first-child{gap:8px}
+aside>.line:first-child select{margin-left:auto;background:#35413b;color:white;border-color:#68786b;padding:7px;font-size:14px}
+aside>.line:first-child option{color:#fff;background:#35413b}
+@media(max-width:380px){.gridChoices button{font-size:12px}#caption{font-size:10px}}
+@media(min-aspect-ratio:7/5) and (min-width:980px),(max-height:500px) and (min-aspect-ratio:7/5){
+  .encoder aside>.line:first-child select{margin-inline:auto}
+}

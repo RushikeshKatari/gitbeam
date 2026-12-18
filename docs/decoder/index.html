@@ -22,7 +22,7 @@ the command once. Store all encoded assets under gitbeam/&lt;version>/ in
 the project root. Replace &lt;version> with a new release name. Keep the
 original file outside gitbeam/. Decoder must save the original directly.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "&lt;release-file>" "gitbeam/&lt;version>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.1 gitbeam "&lt;release-file>" "gitbeam/&lt;version>"
 
 Verify the original size and SHA-256 against transfer.json and verify
 each GIF checksum. Keep the numbered GIFs and manifest together. Check
@@ -48,11 +48,10 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <h1 id="title"></h1>
 <p id="intro"></p>
 
+<div id="gridOptions"><strong id="gridTitle"></strong></div>
 <input type="file" id="input" hidden>
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
-<div class="line" id="cameraGrid" hidden><label for="scanGrid">Camera grid</label><select id="scanGrid"><option value="0">Auto</option><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select></div>
 <div id="options">
-<div class="line" id="liveGrid" hidden><label for="grid">Live grid</label><select id="grid"><option value="5">5 × 5 · 25 codes</option><option value="2">2 × 2 · 4 codes</option></select></div>
 <div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · 1 × 1 · up to 1 MiB</option><option value="live">Live · up to 128 MiB</option></select></div>
 </div>
 <div class="line" id="speed"><label for="fps">Playback speed</label><select id="fps"><option value="3">3 fps · Slow</option><option selected value="5">5 fps · Standard</option><option value="8">8 fps · Fast</option></select></div>
@@ -69,7 +68,7 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <button id="reset" hidden>Start over</button>
 </section>
 <aside>
-<div class="line"><small id="caption"></small><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
+<div class="line"><small id="caption"></small><select id="grid" hidden><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option></select><select id="scanGrid" hidden><option value="0">Auto</option><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
 <div id="screen">
 <img id="image" hidden alt="Animated GitBeam QR grid">
 <canvas id="live" hidden aria-label="Live QR grid"></canvas>
