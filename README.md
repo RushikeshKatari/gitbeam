@@ -4,6 +4,32 @@ Send a file between screens using a 5 × 5 grid of 25 QR codes or a compact 2 ×
 
 ## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
 
+**Adding your app to a README?** [Copy the developer prompt](https://rushikeshkatari.github.io/gitbeam/encoder/#prompt) and paste it into your coding assistant. Or use the [command line](#developers).
+
+<details>
+<summary>Show the full prompt here</summary>
+
+```text
+Add a GitBeam offline download section to this repository's README.
+
+1. Find the intended public release artifact or use the project's documented release build. If the release or distribution rights are unclear, ask me. Use only a file intended for public distribution. Never include signing keys, credentials, private builds or source folders. GitBeam GIFs reveal the complete file. Stop if it exceeds 10 MiB or the filename exceeds 66 UTF-8 bytes.
+
+2. With Node.js 22+ and npm, run this command, replacing both path placeholders with the actual paths. Choose a fresh versioned output directory inside the repository, preferably under its existing static site root.
+
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "<release-file>" "<new-output-directory>"
+
+3. Compare the original file's SHA-256 and byte count with transfer.json. Verify each listed GIF's hash and keep its filename unchanged. All parts share one transfer. Never encode file slices separately.
+
+4. Add or replace only the block between <!-- gitbeam:start --> and <!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
+- One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
+- Multiple GIFs: link [Start Transfer] to the deployed HTTPS URL of the generated index.html alongside its GIFs. Use the existing static site if configured. If hosting is unavailable, provide numbered links to each GIF instead. Never invent a live URL or claim the README automatically switches GIFs.
+- Explain that users should load the sender and decoder online, wait for offline readiness, then scan the full grid with the same decoder session until verified. For manual parts, open each in order and revisit any missed parts. Include [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam).
+
+5. Preview the README, verify the links and test recovery against the original SHA-256 where possible. Report any untested steps. Review the diff. Commit and push only the intended README and transfer assets if I have authorized publishing to this repository. Otherwise show me the changes first. Ask before enabling new hosting or changing visibility.
+```
+
+</details>
+
 1. Open each tool once while connected and wait for **Offline ready**. Keep both tabs open. You can now disconnect.
 2. Choose a file. Use **5 × 5** for a large display or **2 × 2** for smaller screens. Select **Live** to start sending without building a GIF. Files above 1 MiB switch to Live automatically.
 3. Select **Expand preview** and use the size slider to fit the screen. Keep the sender tab in front.
@@ -13,10 +39,28 @@ Send a file between screens using a 5 × 5 grid of 25 QR codes or a compact 2 ×
 
 ## Developers
 
+### Generate README assets
+
+Use Node.js 22 or newer with Git and npm. Replace the sample paths with your **public** release file and a new directory. The command writes local files and never pushes to GitHub.
+
+```sh
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "build/app.apk" "docs/gitbeam/v1"
+```
+
+The generator writes a 5 × 5 transfer at 5 fps, up to 96 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 10 MiB. The optional third argument sets the maximum frames per GIF from 1 through 96.
+
+- **One GIF** — Embed `![Scan this GitBeam grid](docs/gitbeam/v1/part-001.gif)` directly in your root README.
+- **Multiple GIFs** — Publish the generated directory on an HTTPS static site. For a project using Pages from `docs/`, link to `https://OWNER.github.io/REPO/gitbeam/v1/` after checking the deployed URL. Use your actual owner and repository. A GitHub file preview cannot run the player.
+- **No hosting** — Link to the GIFs in order. Display one at a time and keep the same camera session open. Importing a single partial GIF cannot recover the full file.
+
+The player loads and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and phone memory before publishing.
+
+### Browser library
+
 Install the browser package directly from this repository with Git and npm.
 
 ```sh
-npm install github:RushikeshKatari/gitbeam#v0.2.0
+npm install github:RushikeshKatari/gitbeam#v0.3.0
 ```
 
 Use a browser bundler such as Vite. This example runs on HTTPS or localhost.
@@ -51,7 +95,7 @@ Commit the downloaded GIF to your project, then add the following Markdown using
 
 ### Limits and privacy
 
-- Live display supports 1 byte through 10 MiB. GIF export supports 1 byte through 1 MiB. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
+- Live display supports 1 byte through 10 MiB. Single GIF export in the browser supports 1 byte through 1 MiB. The CLI splits larger transfers into multiple GIFs. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
 - The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode retains the input in memory and generates frames on demand.
 - The tools process files locally. The GIF contains the file and filename in recoverable form. Anyone who sees it can copy it. There is no encryption.
 - The SHA-256 check detects corruption. The sender supplies the digest, so only open files from sources you trust.

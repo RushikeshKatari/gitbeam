@@ -1,12 +1,20 @@
 {
   "name": "@rushikeshkatari/gitbeam",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Browser library for offline transfers with 5x5 and 2x2 QR grids",
   "private": true,
   "type": "module",
   "exports": "./docs/gitbeam.js",
   "main": "./docs/gitbeam.js",
-  "files": ["docs/gitbeam.js", "LICENSE", "THIRD_PARTY.txt"],
+  "files": [
+    "docs/gitbeam.js",
+    "LICENSE",
+    "THIRD_PARTY.txt",
+    "cli.js"
+  ],
   "license": "SEE LICENSE IN LICENSE",
-  "repository": "github:RushikeshKatari/gitbeam"
+  "repository": "github:RushikeshKatari/gitbeam",
+  "bin": {
+    "gitbeam": "./cli.js"
+  }
 }
