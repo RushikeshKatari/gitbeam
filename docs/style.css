@@ -93,3 +93,32 @@ dialog .line{font-size:13px}
 #playback[hidden]{display:none}
 #jump{display:flex;gap:6px}
 #target{font:14px monospace;min-width:0;width:95px;padding:6px;border:1px solid var(--border);border-radius:9px}
+.player #link,.player #manual{display:block;width:100%;padding:15px;border-radius:12px;border:1px solid #adb6a7;font:16px Arial;margin:9px 0 14px}
+.player label{font-size:14px;font-weight:bold}
+.player #examples,.player #actions .line{gap:10px;margin-top:12px}
+.player #examples button,.player #actions button{font-size:14px;border:1px solid #bbc1b6;background:none;padding:12px 6px}
+.player #actions #clear{border:none;text-decoration:underline}
+.player #status{line-height:1.55}
+.player #timeline{width:100%;margin:18px 0 12px;accent-color:var(--accent)}
+.player #controls .line{gap:8px;position:static;width:100%;flex-direction:row}
+.player #controls button,.player #controls select{padding:11px 8px;font-size:14px;border-radius:10px}
+.player #controls button:not(#toggle){width:50px;background:#35413b;color:white}
+.player #controls select{color:white;border-color:#606d64}
+.player #controls option{color:black}
+.player #controls button:disabled{cursor:default}
+.player #empty{height:100%;width:100%;align-content:center;background:radial-gradient(#dedfd7 1px,transparent 1px) 0 0/15px 15px}
+.player .large #screen{width:calc(min(100%,100dvh - 235px)*var(--ratio,1))}
+.player aside:not(.large){max-width:max(450px,calc(100dvh - 296px));justify-self:center;width:100%}
+.player #controls{max-width:100%}
+@media(min-aspect-ratio:7/5) and (min-width:980px){
+.player .large #controls{position:absolute;left:8px;width:calc((100vw - 100dvh)/2 - 16px)}
+.player .large #controls .line{flex-wrap:wrap;justify-content:center}
+.player .large #controls select{width:100%}
+}
+@media(max-width:850px){header{flex-wrap:wrap;gap:12px}nav{order:3;width:100%;justify-content:space-evenly}#promptOpen{width:auto;font-size:12px;padding:9px}nav a{padding:10px 5%}.player aside:not(.large){max-width:100%}}
+.player #controls button:not(#toggle){white-space:nowrap;min-width:42px;padding:10px 3px;flex-shrink:0}
+.player #controls #toggle{min-width:60px;padding-inline:3px}
+.player #controls select{padding-inline:4px}
+.player #controls .line{gap:6px}
+@media(max-width:370px){.player aside{padding-inline:10px}.player #controls button:not(#toggle){width:38px;min-width:36px}.player #controls select{font-size:12px}}
+@media(min-width:900px){.player aside:not(.large){max-width:max(450px,calc(100dvh - 310px))}}

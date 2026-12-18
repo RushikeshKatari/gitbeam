@@ -1,0 +1,17 @@
+{
+  "name": "hello.txt",
+  "bytes": 19040,
+  "sha256": "ff6090e968a4f6334c8e56d40f17c3f2cf4872ed3d324e6c5da66e0db6b6bd5f",
+  "parts": [
+    {
+      "file": "part-001.gif",
+      "frames": 2,
+      "sha256": "fa49c260a9e8e86c5f0c974845fe0220212de24888ab83566148854a93cdbc5a"
+    },
+    {
+      "file": "part-002.gif",
+      "frames": 2,
+      "sha256": "436ce8fe3d32782bad58afc1f867239786681b9d1d2bd3ab39bde8fd371b35f8"
+    }
+  ]
+}

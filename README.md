@@ -2,7 +2,7 @@
 
 Send a file between screens using a 5 × 5 grid of 25 QR codes or a compact 2 × 2 grid. The encoder turns your file into a looping GIF. The decoder recovers it with a camera or from the GIF itself.
 
-## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
+## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [▶ Open Player](https://rushikeshkatari.github.io/gitbeam/player/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
 
 ## Developer prompt
 
@@ -21,13 +21,26 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "<release-file
 
 4. Add or replace only the block between <!-- gitbeam:start --> and <!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
 - One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
-- Multiple GIFs: link [Start Transfer] to the deployed HTTPS URL of the generated index.html alongside its GIFs. Use the existing static site if configured. If hosting is unavailable, provide numbered links to each GIF instead. Never invent a live URL or claim the README automatically switches GIFs.
+- Multiple GIFs: keep transfer.json and all numbered parts together. For a public repository, form the manifest URL from the real repository, ref and path, then use [Start Transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=ENCODED_URL) with ENCODED_URL replaced by encodeURIComponent(manifestURL). The reader selects Load and play. No separate hosting is necessary. Never embed credentials or invent a live URL. For a private repository, ask before any publication.
 - Explain that users should load the sender and decoder online, wait for offline readiness, then scan the full grid with the same decoder session until verified. For manual parts, open each in order and revisit any missed parts. Include [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam).
 
 5. Preview the README, verify the links and test recovery against the original SHA-256 where possible. Report any untested steps. Review the diff. Commit and push only the intended README and transfer assets if I have authorized publishing to this repository. Otherwise show me the changes first. Ask before enabling new hosting or changing visibility.
 ```
 
 [Open the prompt in GitBeam](https://rushikeshkatari.github.io/gitbeam/encoder/#prompt) · [Use the command line](#developers)
+
+## QR Player
+
+[Open GitBeam Player](https://rushikeshkatari.github.io/gitbeam/player/) and paste a public GitHub file link. Choose **Load and play** or **Try a sample**. Expand the grid and scan it with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) on your phone.
+
+- **Single GIF** — Paste its GitHub file page or raw URL. You can also open a local GitBeam GIF.
+- **Multiple GIFs** — Paste the link to `transfer.json`, the GitHub transfer directory, or a numbered part beside its manifest. The player verifies each listed GIF, plays the parts in order and repeats automatically. Prefer the manifest link so missing parts are reported.
+- **Share** — Click **Copy README link** for a Markdown button or **Copy player link** for a prefilled player. Recipients choose **Load and play**. A commit-pinned link keeps the transfer tied to a specific release.
+- **Offline** — Wait for the transfer to show **Offline ready** before disconnecting. Keep the tab open. Multipart GIFs are stored locally. Use **Clear transfer** to remove the active transfer's cached parts.
+
+The player accepts public `github.com` repository links, `raw.githubusercontent.com` and `*.github.io` URLs. Private files, release asset links and authentication tokens are unsupported. The source must already contain GitBeam QR data. For an ordinary app file, use the [encoder](https://rushikeshkatari.github.io/gitbeam/encoder/).
+
+[Try the two-part sample](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2Fgitbeam%2Fblob%2Fmain%2Fdocs%2Fsample%2Ftransfer.json)
 
 ## Send and receive a file
 
@@ -61,10 +74,10 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "build/app.apk
 The generator writes a 5 × 5 transfer at 5 fps, up to 96 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 96.
 
 - **One GIF** — Embed `![Scan this GitBeam grid](docs/gitbeam/v1/part-001.gif)` directly in your root README.
-- **Multiple GIFs** — Publish the generated directory on an HTTPS static site. For a project using Pages from `docs/`, link to `https://OWNER.github.io/REPO/gitbeam/v1/` after checking the deployed URL. Use your actual owner and repository. A GitHub file preview cannot run the player.
-- **No hosting** — Link to the GIFs in order. Display one at a time and keep the same camera session open. Importing a single partial GIF cannot recover the full file.
+- **Multiple GIFs** — Commit the GIFs and `transfer.json` together. Paste the public manifest URL in [GitBeam Player](https://rushikeshkatari.github.io/gitbeam/player/), then use **Copy README link**. You do not need to set up Pages in your own repository.
+- **Self-hosted alternative** — Host the generated `index.html` beside its parts on an HTTPS static site. A GitHub file preview cannot run it.
 
-The player saves verified GIFs in the sender browser cache and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and available browser storage before publishing. Use **Clear cached GIFs** to remove the stored copies.
+The self-hosted player saves verified GIFs in the sender browser cache and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and available browser storage before publishing. Use **Clear cached GIFs** to remove the stored copies.
 
 ### Browser library
 

@@ -6,7 +6,7 @@
 <title>GitBeam · Offline file transfer</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><i></i>GitBeam</a><nav><a id="enc" href="encoder/">Encoder</a><a id="dec" href="decoder/">Decoder</a></nav><button id="promptOpen" aria-haspopup="dialog">Copy developer prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Developer docs ↗</a></header>
+<header><a class="brand" href="./"><i></i>GitBeam</a><nav><a id="enc" href="encoder/">Encoder</a><a href="player/">Player</a><a id="dec" href="decoder/">Decoder</a></nav><button id="promptOpen" aria-haspopup="dialog">Copy developer prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Developer docs ↗</a></header>
 <dialog id="promptBox" aria-labelledby="promptTitle">
 <div class="line"><small>GITBEAM / DEVELOPERS</small><button id="closePrompt" aria-label="Close prompt">×</button></div>
 <h2 id="promptTitle">Add GitBeam to your README</h2>
@@ -23,7 +23,7 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.4.0 gitbeam "&lt;release-f
 
 4. Add or replace only the block between &lt;!-- gitbeam:start --> and &lt;!-- gitbeam:end --> in README.md. Preserve everything else. Include the release name, size, SHA-256, and [Open GitBeam Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). Use paths relative to README.md.
 - One GIF: embed it directly using ![Scan this GitBeam grid](path/to/part-001.gif).
-- Multiple GIFs: link [Start Transfer] to the deployed HTTPS URL of the generated index.html alongside its GIFs. Use the existing static site if configured. If hosting is unavailable, provide numbered links to each GIF instead. Never invent a live URL or claim the README automatically switches GIFs.
+- Multiple GIFs: keep transfer.json and all numbered parts together. For a public repository, form the manifest URL from the real repository, ref and path, then use [Start Transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=ENCODED_URL) with ENCODED_URL replaced by encodeURIComponent(manifestURL). The reader selects Load and play. No separate hosting is necessary. Never embed credentials or invent a live URL. For a private repository, ask before any publication.
 - Explain that users should load the sender and decoder online, wait for offline readiness, then scan the full grid with the same decoder session until verified. For manual parts, open each in order and revisit any missed parts. Include [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam).
 
 5. Preview the README, verify the links and test recovery against the original SHA-256 where possible. Report any untested steps. Review the diff. Commit and push only the intended README and transfer assets if I have authorized publishing to this repository. Otherwise show me the changes first. Ask before enabling new hosting or changing visibility.</textarea>

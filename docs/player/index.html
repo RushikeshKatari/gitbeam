@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>GitBeam · QR Player</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<body class="encoder player">
+<header><a class="brand" href="./"><i></i>GitBeam</a><nav><a href="encoder/">Encoder</a><a aria-current="page" href="player/">Player</a><a href="decoder/">Decoder</a></nav><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#qr-player">Player guide ↗</a></header>
+<main>
+<section>
+<small id="tag">03 / PLAYER</small>
+<h1>Play QR codes</h1>
+<p>Paste a public GitHub link to a GitBeam GIF or <code>transfer.json</code>. Scan the grid with the decoder on another device.</p>
+<form id="source">
+<label for="link">GitHub file link</label>
+<input id="link" type="url" required spellcheck="false" autocomplete="off" placeholder="https://github.com/owner/repo/blob/…" maxlength="2048">
+<button id="load">▶ &nbsp; Load and play</button>
+</form>
+<div class="line" id="examples"><button id="demo">Try a sample</button><button id="local">Open local GIF</button><input id="file" type="file" accept=".gif,image/gif" hidden></div>
+<p id="status" role="status">Use the original file. Screenshots cannot carry an animation.</p>
+<div id="actions" hidden>
+<div class="line"><button id="copy">Copy player link</button><button id="markdown">Copy README link</button></div>
+<input id="manual" readonly hidden aria-label="Copy this link">
+<button id="clear">Clear transfer</button>
+</div>
+</section>
+<aside>
+<div class="line"><small id="caption">QR PLAYER</small><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
+<div id="screen">
+<canvas id="live" aria-label="GitBeam QR animation" hidden></canvas>
+<div id="empty"><i></i><strong>Ready for a link</strong></div>
+</div>
+<div class="line"><span id="details">No transfer loaded</span><a id="other" href="decoder/" target="_blank" rel="noopener">Open decoder ↗</a></div>
+<div id="controls" hidden>
+<input type="range" min="1" value="1" id="timeline" aria-label="Transfer frame">
+<div class="line">
+<button id="prev" aria-label="Previous part">|◀</button>
+<button id="toggle">Pause</button>
+<button id="next" aria-label="Next part">▶|</button>
+<select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+</div>
+</div>
+<label id="zoom">Size <input type="range" id="scale" min="45" max="100" value="100"><output id="percent">100%</output></label>
+</aside>
+</main>
+<footer><span id="offline">Preparing player…</span><span>Only load files from trusted senders</span><a href="https://github.com/RushikeshKatari/gitbeam">GitHub ↗</a></footer>
+<script type="module" src="player.js"></script>
+</body></html>
