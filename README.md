@@ -4,10 +4,9 @@ Send a file between screens using a 5 × 5 grid of 25 QR codes or a compact 2 ×
 
 ## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
 
-**Adding your app to a README?** [Copy the developer prompt](https://rushikeshkatari.github.io/gitbeam/encoder/#prompt) and paste it into your coding assistant. Or use the [command line](#developers).
+## Developer prompt
 
-<details>
-<summary>Show the full prompt here</summary>
+Copy the block below using the copy button in its top-right corner. Paste it into your coding assistant with your app repository open.
 
 ```text
 Add a GitBeam offline download section to this repository's README.
@@ -28,7 +27,9 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.3.0 gitbeam "<release-file
 5. Preview the README, verify the links and test recovery against the original SHA-256 where possible. Report any untested steps. Review the diff. Commit and push only the intended README and transfer assets if I have authorized publishing to this repository. Otherwise show me the changes first. Ask before enabling new hosting or changing visibility.
 ```
 
-</details>
+[Open the prompt in GitBeam](https://rushikeshkatari.github.io/gitbeam/encoder/#prompt) · [Use the command line](#developers)
+
+## Send and receive a file
 
 1. Open each tool once while connected and wait for **Offline ready**. Keep both tabs open. You can now disconnect.
 2. Choose a file. Use **5 × 5** for a large display or **2 × 2** for smaller screens. Select **Live** to start sending without building a GIF. Files above 1 MiB switch to Live automatically.
