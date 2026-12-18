@@ -1,7 +1,7 @@
 {
   "name": "@rushikeshkatari/gitbeam",
-  "version": "0.1.0",
-  "description": "Browser library for offline transfers with four QR codes",
+  "version": "0.2.0",
+  "description": "Browser library for offline transfers with 5x5 and 2x2 QR grids",
   "private": true,
   "type": "module",
   "exports": "./docs/gitbeam.js",

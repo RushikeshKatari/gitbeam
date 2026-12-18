@@ -1,5 +1,5 @@
-const key='gitbeam-tools-1'
-const urls=['./','./encoder/','./decoder/','./style.css','./app.js','./gitbeam.js']
+const key='gitbeam-tools-2'
+const urls=['./','./encoder/','./decoder/','./style.css','./live.js','./app.js','./gitbeam.js']
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(urls)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('gitbeam-tools-')&&k!==key)await caches.delete(k)

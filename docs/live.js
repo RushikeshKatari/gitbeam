@@ -1,0 +1,1 @@
+import{frames as i}from"./gitbeam.js";let s,f;self.onmessage=async({data:r})=>{try{r.file&&(f=r),s||(s=i(f.file,{grid:f.grid}));const{value:e}=await s.next();e.frame===e.count&&(s=null),self.postMessage(e,[e.pixels.buffer])}catch(e){self.postMessage({error:e.message})}};

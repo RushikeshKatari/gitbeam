@@ -15,6 +15,10 @@
 <button id="camera" hidden>Start camera</button>
 <input type="file" id="input" hidden>
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
+<div id="options">
+<div class="line"><label for="grid">QR grid</label><select id="grid"><option value="5">5 × 5 · 25 codes</option><option value="2">2 × 2 · 4 codes</option></select></div>
+<div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · up to 1 MiB</option><option value="live">Live · up to 10 MiB</option></select></div>
+</div>
 <div class="line" id="speed"><label for="fps">Playback speed</label><select id="fps"><option value="3">3 fps · Slow</option><option selected value="5">5 fps · Standard</option><option value="8">8 fps · Fast</option></select></div>
 <progress id="progress" max="1" value="0" hidden></progress>
 <p id="status" role="status"></p>
@@ -24,11 +28,14 @@
 <aside>
 <div class="line"><small id="caption"></small><button id="expand" title="Expand preview" aria-label="Expand preview">⛶</button></div>
 <div id="screen">
-<img id="image" hidden alt="Four animated GitBeam QR codes">
+<img id="image" hidden alt="Animated GitBeam QR grid">
+<canvas id="live" hidden aria-label="Live QR grid"></canvas>
+<div id="guide" hidden></div>
 <video id="video" playsinline muted hidden></video>
 <div id="empty"><i></i><strong id="message">Camera off</strong></div>
 </div>
 <div class="line"><span id="details"></span><a id="other"></a></div>
+<label id="zoom">Size <input type="range" id="scale" min="45" max="100" value="100"><output id="percent">100%</output></label>
 </aside>
 </main>
 <footer><span id="offline">Checking offline access…</span><span>Files stay on this device</span><a href="https://github.com/RushikeshKatari/gitbeam">GitHub ↗</a></footer>
