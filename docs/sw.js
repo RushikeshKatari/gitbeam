@@ -1,5 +1,5 @@
 // The build derives the cache key from the full set of UI files.
-const key='gitbeam-tools-df95410bca748154'
+const key='gitbeam-tools-ea818eca1176298e'
 const urls=['./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./app.js','./gitbeam.js']
 const absolute=path=>new URL(path,self.registration.scope)
 self.oninstall=e=>e.waitUntil((async()=>{

@@ -1,6 +1,6 @@
 # GitBeam
 
-Send a file between screens using a 5 × 5 grid of 25 QR codes or a compact 2 × 2 grid. The encoder turns your file into a looping GIF. The decoder recovers it with a camera or from the GIF itself.
+Save one QR per GIF frame. Player can show 1, 4, 9, 16 or 25 codes at once from the same file. The encoder turns your file into a looping GIF. The decoder recovers it with a camera or from the GIF itself.
 
 ## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [▶ Open Player](https://rushikeshkatari.github.io/gitbeam/player/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
 
@@ -83,7 +83,7 @@ the command once. Store all encoded assets under gitbeam/<version>/ in
 the project root. Replace <version> with a new release name. Keep the
 original file outside gitbeam/. Decoder must save the original directly.
 
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.5.0 gitbeam "<release-file>" "gitbeam/<version>"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "<release-file>" "gitbeam/<version>"
 
 Verify the original size and SHA-256 against transfer.json and verify
 each GIF checksum. Keep the numbered GIFs and manifest together. Check
@@ -107,7 +107,7 @@ Show the diff and publish only if authorized. Report any unverified links.
 
 1. On the sending screen, open the project's **Start transfer** link. Alternatively, copy its **GitBeam file** URL into [Player](https://rushikeshkatari.github.io/gitbeam/player/).
 2. Choose **Load and play**. For a single GIF you can also choose **Open local GIF**. For multiple GIFs, load the public `transfer.json` link so Player can verify the parts and switch between them automatically.
-3. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
+3. Choose **Playback grid** from 1 × 1 through 5 × 5. Smaller grids give the camera larger codes. Switch anytime without regenerating the GIF. Older grids keep their original layout. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
 4. Use the timeline to replay missed frames. Slow playback to **0.5×** if the phone struggles to scan. Use **Clear transfer** when finished to remove the active transfer's cached GIFs.
 
 Player accepts public GitHub file links, raw GitHub URLs and GitHub Pages links. Private files, access tokens and release asset links are unsupported. Use [Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/) first for an ordinary APK, ZIP or other file.
@@ -115,8 +115,8 @@ Player accepts public GitHub file links, raw GitHub URLs and GitHub Pages links.
 ## How to use Decoder
 
 1. Open [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) on the receiving phone. Tap **Start camera** and allow camera access.
-2. Align the entire grid with the green guide. Decoder detects both 2 × 2 and 5 × 5 grids. Keep the same session open while Player changes parts.
-3. If progress stalls, return to the first incomplete frame shown by Decoder. To take a break, pause the camera and resume in the same browser.
+2. Align the entire grid with the green guide. Leave **Camera grid** on **Auto** or match the grid in Player. Keep the same session open while Player changes parts.
+3. If progress stalls, slow down playback or try a smaller grid. To take a break, pause the camera and resume in the same browser.
 4. Wait for **SHA-256 matched**, then select **Save file** to download the original directly. Check the source before opening the recovered file. Select **Start over** to clear the saved scan after saving.
 
 **Using one device?** Choose **Open a GIF** in Decoder and select a complete single GIF. If a transfer has multiple parts, use Player and the camera instead.
@@ -138,10 +138,10 @@ For a 100 MB file, choose **Live** on the encoder and use the **5 × 5** grid. Y
 Use Node.js 22 or newer with Git and npm. Replace the sample paths with your **public** release file and a new directory. The command writes local files and never pushes to GitHub.
 
 ```sh
-npx --yes --package=github:RushikeshKatari/gitbeam#v0.5.0 gitbeam "build/app.apk" "gitbeam/v1"
+npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.0 gitbeam "build/app.apk" "gitbeam/v1"
 ```
 
-The generator writes a 5 × 5 transfer at 5 fps, up to 96 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 96.
+The generator writes one QR per frame at 5 fps, up to 2,400 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 2,400. Direct GIF embeds and the standalone HTML show one code at a time. Link to GitBeam Player for adjustable grids.
 
 - **One GIF** — Keep the [three README links](#copyable-readme-example). You can also embed `![Scan this GitBeam grid](gitbeam/v1/part-001.gif)` directly in your root README.
 - **Multiple GIFs** — Commit the GIFs and `transfer.json` together. Paste the public manifest URL in [GitBeam Player](https://rushikeshkatari.github.io/gitbeam/player/), then use **Copy README link**. You do not need to set up Pages in your own repository.
@@ -154,7 +154,7 @@ The self-hosted player saves verified GIFs in the sender browser cache and check
 Install the browser package directly from this repository with Git and npm.
 
 ```sh
-npm install github:RushikeshKatari/gitbeam#v0.5.0
+npm install github:RushikeshKatari/gitbeam#v0.6.0
 ```
 
 Use a browser bundler such as Vite. This example runs on HTTPS or localhost.
@@ -163,7 +163,7 @@ Use a browser bundler such as Vite. This example runs on HTTPS or localhost.
 import { encode, decode } from '@rushikeshkatari/gitbeam'
 
 const file = new File(['Hello from GitBeam'], 'hello.txt')
-const gif = await encode(file, { grid: 5, fps: 5 })
+const gif = await encode(file, { grid: 1, fps: 5 })
 const recovered = await decode(gif)
 console.log(recovered.name, await recovered.text())
 ```
@@ -172,7 +172,7 @@ For a plain HTML page, download [gitbeam.js](docs/gitbeam.js) alongside your app
 
 | Browser API | Result |
 | --- | --- |
-| `encode(file, { grid, fps, onProgress })` | Promise of a GIF Blob. Choose grid 2 (library default) or 5 (website default). Speed is 1–10 fps, default 5. |
+| `encode(file, { grid, fps, onProgress })` | Promise of a GIF Blob. Use grid 1 (default) for flexible playback or 2 and 5 for fixed legacy layouts. Speed is 1–10 fps, default 5. |
 | `frames(file, { grid: 5 })` | Async iterable for one live loop. Each frame has pixels (0 white, 1 black), width, frame number and count. |
 | `decode(gif, { onProgress })` | Promise of the recovered File. Both progress callbacks receive a fraction from 0 to 1. |
 | `new Receiver()` | One receiver per camera transfer. Call `receiver.scan(video)` on video frames while the camera is playing. |
@@ -181,7 +181,7 @@ For a plain HTML page, download [gitbeam.js](docs/gitbeam.js) alongside your app
 ### Limits and privacy
 
 - Live display supports 1 byte through 128 MiB. Single GIF export in the browser supports 1 byte through 1 MiB. The CLI splits larger transfers into multiple GIFs. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
-- The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode hashes in 1 MiB slices and generates frames on demand.
+- Each saved QR is 190 × 190 pixels. The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode hashes in 1 MiB slices and generates frames on demand.
 - The tools process files locally. The GIF contains the file and filename in recoverable form. Anyone who sees it can copy it. There is no encryption.
 - The SHA-256 check detects corruption. The sender supplies the digest, so only open files from sources you trust.
 - Offline access depends on browser storage. Clearing site data requires another online visit.
