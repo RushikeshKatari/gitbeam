@@ -30,12 +30,24 @@ each GIF checksum. Keep the numbered GIFs and manifest together. Check
 the generated size before publishing. Large transfers can exceed hosting limits.
 
 In this project's README.md, add or update only the GitBeam section.
-Keep a visible GitBeam file link to the public GIF for a single file or
-transfer.json for multiple parts. Also include a prefilled Player link,
-the Decoder link, release name, size, SHA-256 and GitBeam credit.
-Build the Player link by appending encodeURIComponent(fileURL) to
+Include the release name, filename, size, SHA-256 and GitBeam credit.
+
+For multiple GIFs, set fileURL to the public transfer.json URL. Put a
+prefilled "Recover without a camera" link first, beside a visible
+"GitBeam file (transfer.json)" link directly to fileURL. Build the
+Decoder link by appending encodeURIComponent(fileURL) to
+https://rushikeshkatari.github.io/gitbeam/decoder/#url=
+Tell readers to select Load parts, keep the tab open as Decoder advances
+automatically, then select Save file after SHA-256 matched.
+
+For one GIF, set fileURL to the public GIF URL. Include a visible
+"GitBeam file" link directly to it. Tell readers to download the GIF
+and choose Open GIFs in the plain Decoder.
+
+For both formats, include optional camera transfer links. Build the
+Player link by appending encodeURIComponent(fileURL) to
 https://rushikeshkatari.github.io/gitbeam/player/#url=
-Use https://rushikeshkatari.github.io/gitbeam/decoder/ for receiving.
+Use https://rushikeshkatari.github.io/gitbeam/decoder/ for camera scanning.
 Follow the example at https://github.com/RushikeshKatari/gitbeam#copyable-readme-example
 Use the actual repository, ref and paths. Preserve unrelated work.
 Show the diff and publish only if authorized. Report any unverified links.</textarea>

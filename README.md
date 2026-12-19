@@ -36,11 +36,10 @@ gitbeam/
 
 ## Add GitBeam to every project README
 
-**Please keep a direct link to the encoded file in the README of every project that uses GitBeam.** Readers can copy that link into Player if the playback shortcut fails. Update both links together whenever you publish a new release.
-
-1. Commit the transfer assets to a public repository. For a single GIF, copy its GitHub file URL. For a multipart release, copy the URL of `transfer.json` and keep all numbered GIFs beside it. Use the encoded file link even if you also provide the original APK or ZIP.
-2. Paste the URL into [Player](https://rushikeshkatari.github.io/gitbeam/player/), choose **Load and play**, then **Copy README link**. This gives you the **Start transfer** shortcut. Keep the original file URL separately.
-3. Copy the example below into your project's `README.md`. Replace the sample filename, size, checksum and first two links with your own. Keep the Decoder and credit links. Test the file URL and shortcut while signed out.
+1. Publish the encoded assets together. For multiple GIFs, use the public GitHub URL of `transfer.json` as `fileURL`. For one GIF, use its public GIF URL.
+2. For multipart transfers, put **Recover without a camera** next to **GitBeam file (transfer.json)**. Link the latter directly to the manifest. Build the Decoder shortcut by appending `encodeURIComponent(fileURL)` to `https://rushikeshkatari.github.io/gitbeam/decoder/#url=`. For one GIF, link directly to the GIF and use the [plain Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) with **Open GIFs**.
+3. For either format, append `encodeURIComponent(fileURL)` to `https://rushikeshkatari.github.io/gitbeam/player/#url=` for **Start transfer**. You can also get this shortcut from [Player](https://rushikeshkatari.github.io/gitbeam/player/) with **Copy README link**.
+4. Replace the sample filename, release name, size, SHA-256 and release links below. Keep the GitBeam credit and test the links while signed out.
 
 ### Copyable README example
 
@@ -48,11 +47,19 @@ gitbeam/
 <!-- gitbeam:start -->
 ## Download with GitBeam
 
-**hello.txt** · 19,040 bytes
+**hello.txt** · sample · 19,040 bytes
 
 SHA-256 `ff6090e968a4f6334c8e56d40f17c3f2cf4872ed3d324e6c5da66e0db6b6bd5f`
 
-[GitBeam file](https://github.com/RushikeshKatari/gitbeam/blob/main/docs/sample/transfer.json) ·
+**[Recover hello.txt without a camera](https://rushikeshkatari.github.io/gitbeam/decoder/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2Fgitbeam%2Fblob%2Fmain%2Fdocs%2Fsample%2Ftransfer.json)** ·
+[GitBeam file (transfer.json)](https://github.com/RushikeshKatari/gitbeam/blob/main/docs/sample/transfer.json)
+
+Select **Load parts** in Decoder. Keep the tab open while Decoder downloads
+and processes the GIFs automatically. When you see **SHA-256 matched**,
+select **Save file**.
+
+### Optional camera transfer
+
 [▶ Start transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2Fgitbeam%2Fblob%2Fmain%2Fdocs%2Fsample%2Ftransfer.json) ·
 [Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
 
@@ -90,12 +97,24 @@ each GIF checksum. Keep the numbered GIFs and manifest together. Check
 the generated size before publishing. Large transfers can exceed hosting limits.
 
 In this project's README.md, add or update only the GitBeam section.
-Keep a visible GitBeam file link to the public GIF for a single file or
-transfer.json for multiple parts. Also include a prefilled Player link,
-the Decoder link, release name, size, SHA-256 and GitBeam credit.
-Build the Player link by appending encodeURIComponent(fileURL) to
+Include the release name, filename, size, SHA-256 and GitBeam credit.
+
+For multiple GIFs, set fileURL to the public transfer.json URL. Put a
+prefilled "Recover without a camera" link first, beside a visible
+"GitBeam file (transfer.json)" link directly to fileURL. Build the
+Decoder link by appending encodeURIComponent(fileURL) to
+https://rushikeshkatari.github.io/gitbeam/decoder/#url=
+Tell readers to select Load parts, keep the tab open as Decoder advances
+automatically, then select Save file after SHA-256 matched.
+
+For one GIF, set fileURL to the public GIF URL. Include a visible
+"GitBeam file" link directly to it. Tell readers to download the GIF
+and choose Open GIFs in the plain Decoder.
+
+For both formats, include optional camera transfer links. Build the
+Player link by appending encodeURIComponent(fileURL) to
 https://rushikeshkatari.github.io/gitbeam/player/#url=
-Use https://rushikeshkatari.github.io/gitbeam/decoder/ for receiving.
+Use https://rushikeshkatari.github.io/gitbeam/decoder/ for camera scanning.
 Follow the example at https://github.com/RushikeshKatari/gitbeam#copyable-readme-example
 Use the actual repository, ref and paths. Preserve unrelated work.
 Show the diff and publish only if authorized. Report any unverified links.
@@ -148,8 +167,8 @@ npx --yes --package=github:RushikeshKatari/gitbeam#v0.6.1 gitbeam "build/app.apk
 
 The generator writes one QR per frame at 5 fps, up to 2,400 frames per GIF. You get numbered GIFs, a `transfer.json` with SHA-256 checksums, and a standalone `index.html` player. The file limit is 128 MiB. The optional third argument sets the maximum frames per GIF from 1 through 2,400. Direct GIF embeds and the standalone HTML show one code at a time. Link to GitBeam Player for adjustable grids.
 
-- **One GIF** — Keep the [three README links](#copyable-readme-example). You can also embed `![Scan this GitBeam grid](gitbeam/v1/part-001.gif)` directly in your root README.
-- **Multiple GIFs** — Commit the GIFs and `transfer.json` together. Paste the public manifest URL in [GitBeam Player](https://rushikeshkatari.github.io/gitbeam/player/), then use **Copy README link**. You do not need to set up Pages in your own repository.
+- **One GIF** — Link to the GIF, the prefilled Player and the plain Decoder. You can also embed `![Scan this GitBeam grid](gitbeam/v1/part-001.gif)` directly in your root README.
+- **Multiple GIFs** — Commit the GIFs and `transfer.json` together. Use the [multipart README example](#copyable-readme-example) to include both the prefilled Decoder and the direct manifest link alongside the optional camera instructions. You do not need GitHub Pages in your own repository.
 - **Self-hosted alternative** — Host the generated `index.html` beside its parts on an HTTPS static site. A GitHub file preview cannot run it.
 
 The self-hosted player saves verified GIFs in the sender browser cache and checks all parts before showing **Offline ready**. Keep it open and scan with the [decoder](https://rushikeshkatari.github.io/gitbeam/decoder/). The player loops through parts automatically. Hold a part to repeat it. Large releases can produce much larger GIFs in total, so check repository size and available browser storage before publishing. Use **Clear cached GIFs** to remove the stored copies.
