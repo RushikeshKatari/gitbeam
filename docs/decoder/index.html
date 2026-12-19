@@ -31,10 +31,13 @@ the generated size before publishing. Large transfers can exceed hosting limits.
 In this project's README.md, add or update only the GitBeam section.
 Include the release name, filename, size, SHA-256 and GitBeam credit.
 
-For multiple GIFs, set fileURL to the public transfer.json URL. Put a
-prefilled "Recover without a camera" link first, beside a visible
-"GitBeam file (transfer.json)" link directly to fileURL. Build the
-Decoder link by appending encodeURIComponent(fileURL) to
+If transfer.json lists more than one GIF, automatically include both
+links below in the README for every multipart release. Set fileURL to
+the public transfer.json URL for this release. Generate the links
+yourself without asking the user to copy them from Player.
+1. Put a prefilled "Recover without a camera" Decoder link first.
+2. Beside it, link "GitBeam file (transfer.json)" directly to fileURL.
+Build the Decoder link by appending encodeURIComponent(fileURL) to
 https://rushikeshkatari.github.io/gitbeam/decoder/#url=
 Tell readers to select Load parts, keep the tab open as Decoder advances
 automatically, then select Save file after SHA-256 matched.
@@ -65,7 +68,8 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <button id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><b id="pick"></b><span id="limit"></span></button>
 <form id="importLink">
 <label for="manifestLink">Or paste a public GitHub transfer.json link</label>
-<div class="line"><input id="manifestLink" type="url" required placeholder="https://github.com/…" autocomplete="off"><button id="loadParts">Load parts</button></div>
+<div class="line"><input id="manifestLink" type="url" required placeholder="https://github.com/…" autocomplete="off"><button id="loadParts" aria-describedby="loadHint">Load parts</button></div>
+<div id="loadHint" role="status"></div>
 </form>
 <div id="options">
 <div class="line"><label for="mode">Output</label><select id="mode"><option value="gif">GIF · 1 × 1 · up to 1 MiB</option><option value="live">Live · up to 128 MiB</option></select></div>

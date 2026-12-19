@@ -32,10 +32,13 @@ the generated size before publishing. Large transfers can exceed hosting limits.
 In this project's README.md, add or update only the GitBeam section.
 Include the release name, filename, size, SHA-256 and GitBeam credit.
 
-For multiple GIFs, set fileURL to the public transfer.json URL. Put a
-prefilled "Recover without a camera" link first, beside a visible
-"GitBeam file (transfer.json)" link directly to fileURL. Build the
-Decoder link by appending encodeURIComponent(fileURL) to
+If transfer.json lists more than one GIF, automatically include both
+links below in the README for every multipart release. Set fileURL to
+the public transfer.json URL for this release. Generate the links
+yourself without asking the user to copy them from Player.
+1. Put a prefilled "Recover without a camera" Decoder link first.
+2. Beside it, link "GitBeam file (transfer.json)" directly to fileURL.
+Build the Decoder link by appending encodeURIComponent(fileURL) to
 https://rushikeshkatari.github.io/gitbeam/decoder/#url=
 Tell readers to select Load parts, keep the tab open as Decoder advances
 automatically, then select Save file after SHA-256 matched.
@@ -70,7 +73,7 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 <p id="status" role="status">Use the original file. Screenshots cannot carry an animation.</p>
 <div id="actions" hidden>
 <div class="line"><button id="copy">Copy player link</button><button id="markdown">Copy README link</button></div>
-<input id="manual" readonly hidden aria-label="Copy this link">
+<input id="manual" readonly hidden aria-label="Copy this link or README Markdown">
 <button id="clear">Clear transfer</button>
 </div>
 </section>

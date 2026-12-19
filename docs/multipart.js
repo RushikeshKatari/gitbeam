@@ -5,7 +5,7 @@ const jsonLimit = 8 * 1024 * 1024
 const hash = (value) =>
   typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 
-function manifestURL(link) {
+export function manifestURL(link) {
   const url = new URL(link)
   if (url.protocol !== 'https:' || url.username || url.password || url.port)
     throw Error('Use a public HTTPS link.')

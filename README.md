@@ -38,7 +38,7 @@ gitbeam/
 
 1. Publish the encoded assets together. For multiple GIFs, use the public GitHub URL of `transfer.json` as `fileURL`. For one GIF, use its public GIF URL.
 2. For multipart transfers, put **Recover without a camera** next to **GitBeam file (transfer.json)**. Link the latter directly to the manifest. Build the Decoder shortcut by appending `encodeURIComponent(fileURL)` to `https://rushikeshkatari.github.io/gitbeam/decoder/#url=`. For one GIF, link directly to the GIF and use the [plain Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) with **Open GIFs**.
-3. For either format, append `encodeURIComponent(fileURL)` to `https://rushikeshkatari.github.io/gitbeam/player/#url=` for **Start transfer**. You can also get this shortcut from [Player](https://rushikeshkatari.github.io/gitbeam/player/) with **Copy README link**.
+3. For either format, append `encodeURIComponent(fileURL)` to `https://rushikeshkatari.github.io/gitbeam/player/#url=` for **Start transfer**. Alternatively, load the transfer in [Player](https://rushikeshkatari.github.io/gitbeam/player/) and select **Copy README link**. For multipart transfers, paste the copied Markdown in place of the example’s Decoder, manifest and Player shortcuts. For a single GIF, the button copies only the Player shortcut.
 4. Replace the sample filename, release name, size, SHA-256 and release links below. Keep the GitBeam credit and test the links while signed out.
 
 ### Copyable README example
@@ -99,10 +99,13 @@ the generated size before publishing. Large transfers can exceed hosting limits.
 In this project's README.md, add or update only the GitBeam section.
 Include the release name, filename, size, SHA-256 and GitBeam credit.
 
-For multiple GIFs, set fileURL to the public transfer.json URL. Put a
-prefilled "Recover without a camera" link first, beside a visible
-"GitBeam file (transfer.json)" link directly to fileURL. Build the
-Decoder link by appending encodeURIComponent(fileURL) to
+If transfer.json lists more than one GIF, automatically include both
+links below in the README for every multipart release. Set fileURL to
+the public transfer.json URL for this release. Generate the links
+yourself without asking the user to copy them from Player.
+1. Put a prefilled "Recover without a camera" Decoder link first.
+2. Beside it, link "GitBeam file (transfer.json)" directly to fileURL.
+Build the Decoder link by appending encodeURIComponent(fileURL) to
 https://rushikeshkatari.github.io/gitbeam/decoder/#url=
 Tell readers to select Load parts, keep the tab open as Decoder advances
 automatically, then select Save file after SHA-256 matched.
@@ -126,8 +129,9 @@ Show the diff and publish only if authorized. Report any unverified links.
 
 1. On the sending screen, open the project's **Start transfer** link. Alternatively, copy its **GitBeam file** URL into [Player](https://rushikeshkatari.github.io/gitbeam/player/).
 2. Choose **Load and play**. For a single GIF you can also choose **Open local GIF**. For multiple GIFs, load the public `transfer.json` link so Player can verify the parts and switch between them automatically.
-3. Choose **Playback grid** from 1 × 1 through 5 × 5. Smaller grids give the camera larger codes. Switch anytime without regenerating the GIF. Older 2 × 2 and 5 × 5 GitBeam GIFs can also switch grids. Use the selector beside the expand button even in full screen. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
-4. Use the timeline to replay missed frames. Slow playback to **0.5×** if the phone struggles to scan. Use **Clear transfer** when finished to remove the active transfer's cached GIFs.
+3. To share a public transfer, select **Copy README link**. For multiple GIFs, Player automatically includes the prefilled Decoder, the direct `transfer.json` link and the Player shortcut in one line of Markdown. **Copy player link** always copies just the Player URL.
+4. Choose **Playback grid** from 1 × 1 through 5 × 5. Smaller grids give the camera larger codes. Switch anytime without regenerating the GIF. Older 2 × 2 and 5 × 5 GitBeam GIFs can also switch grids. Use the selector beside the expand button even in full screen. Select **Expand preview** and adjust the size until the whole grid fits on screen. Keep the tab in front. Wait for **Offline ready** on both devices before disconnecting.
+5. Use the timeline to replay missed frames. Slow playback to **0.5×** if the phone struggles to scan. Use **Clear transfer** when finished to remove the active transfer's cached GIFs.
 
 Player accepts public GitHub file links, raw GitHub URLs and GitHub Pages links. Private files, access tokens and release asset links are unsupported. Use [Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/) first for an ordinary APK, ZIP or other file.
 

@@ -216,3 +216,15 @@ aside>.line:first-child option{color:#fff;background:#35413b}
 #manifestLink{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:11px;font:inherit;font-size:16px;background:#fffef9;color:inherit}
 #loadParts{width:auto;padding:13px;font-size:14px}
 #status,#eta{overflow-wrap:anywhere}
+
+#loadHint:not(:empty){margin-top:9px;font-weight:600;color:#20624a}
+.nextAction{white-space:nowrap;box-shadow:0 0 0 3px #ff632e33}
+.nextAction::before{
+  content:"";display:inline-block;width:19px;height:14px;margin-right:8px;
+  vertical-align:-2px;background:currentColor;
+  clip-path:polygon(0 40%,63% 40%,43% 0,65% 0,100% 50%,65% 100%,43% 100%,63% 60%,0 60%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .nextAction::before{animation:pointToAction .8s ease-in-out 5}
+  @keyframes pointToAction{50%{transform:translateX(5px)}}
+}
