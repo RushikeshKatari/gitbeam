@@ -217,7 +217,7 @@ aside>.line:first-child option{color:#fff;background:#35413b}
 #loadParts{width:auto;padding:13px;font-size:14px}
 #status,#eta{overflow-wrap:anywhere}
 
-#loadHint:not(:empty){margin-top:9px;font-weight:600;color:#20624a}
+#loadHint:not(:empty),#playerHint:not(:empty){margin-top:9px;font-weight:600;color:#20624a}
 .nextAction{white-space:nowrap;box-shadow:0 0 0 3px #ff632e33}
 .nextAction::before{
   content:"";display:inline-block;width:19px;height:14px;margin-right:8px;
@@ -228,3 +228,7 @@ aside>.line:first-child option{color:#fff;background:#35413b}
   .nextAction::before{animation:pointToAction .8s ease-in-out 5}
   @keyframes pointToAction{50%{transform:translateX(5px)}}
 }
+
+.player #playerHint:not(:empty){margin-bottom:10px}
+.player #actions #markdown.nextAction{background:var(--accent);border-color:var(--accent);white-space:normal}
+.player .dock #load.nextAction{white-space:normal}

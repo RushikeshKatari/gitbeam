@@ -71,8 +71,9 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 </form>
 <div class="line" id="examples"><button id="demo">Try a sample</button><button id="local">Open local GIF</button><input id="file" type="file" accept=".gif,image/gif" hidden></div>
 <p id="status" role="status">Use the original file. Screenshots cannot carry an animation.</p>
+<div id="playerHint" role="status"></div>
 <div id="actions" hidden>
-<div class="line"><button id="copy">Copy player link</button><button id="markdown">Copy README link</button></div>
+<div class="line"><button id="copy">Copy player link</button><button id="markdown" aria-describedby="playerHint">Copy README link</button></div>
 <input id="manual" readonly hidden aria-label="Copy this link or README Markdown">
 <button id="clear">Clear transfer</button>
 </div>
@@ -97,7 +98,7 @@ Show the diff and publish only if authorized. Report any unverified links.</text
 </aside>
 </main>
 <div class="dock" role="group" aria-label="Player actions">
-<button id="load" form="source">▶ &nbsp; Load and play</button>
+<button id="load" aria-describedby="playerHint" form="source">▶ &nbsp; Load and play</button>
 </div>
 <footer><span id="offline">Preparing player…</span><span>Only load files from trusted senders</span><a href="https://github.com/RushikeshKatari/gitbeam">GitHub ↗</a></footer>
 <script type="module" src="player.js"></script>
