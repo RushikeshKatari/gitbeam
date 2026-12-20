@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protect a file · GitBeam</title><link rel="stylesheet" href="./style.css">
+<header><a class="brand" href="./">GitBeam</a><nav><a href="./encoder/">Encoder</a><a href="./decoder/">Decoder</a></nav></header>
+<main><section><h1>Protect a file</h1>
+<p>Encrypt before encoding. After decoding, open the recovered .gblock file here and decrypt it. Share the passphrase separately. The filename remains visible. Lost passphrases cannot be recovered.</p>
+<form><p><input name="source" type="file" required aria-label="File"></p>
+<label>Passphrase (12 characters minimum)<input name="pass" type="password" required minlength="12" autocomplete="off"></label>
+<p><button value="lock">Encrypt</button> <button value="unlock">Decrypt</button></p>
+<output aria-live="polite"></output></form></section></main><script type="module" src="./protect.js"></script></html>

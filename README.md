@@ -1,5 +1,9 @@
 # GitBeam
 
+Optional protection is available from the Protect tab when served over HTTPS or localhost. Encrypt first, encode the downloaded .gblock, and decrypt after recovery. Share your passphrase separately. File names remain visible. Keep the final name within 66 UTF-8 bytes.
+
+Run `node protect.test.mjs` for encryption checks. After npm install, run `node verify.mjs DIRECTORY TRUSTED_SHA256` to recover and verify a one-QR-per-frame release in memory. Append an output path to save the verified file without overwriting any existing file.
+
 Save one QR per GIF frame. Player can show 1, 4, 9, 16 or 25 codes at once from the same file. The encoder turns your file into a looping GIF. The decoder recovers it with a camera or from the GIF itself.
 
 ## [↑ Open Encoder](https://rushikeshkatari.github.io/gitbeam/encoder/)  ·  [▶ Open Player](https://rushikeshkatari.github.io/gitbeam/player/)  ·  [↓ Open Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/)
@@ -182,7 +186,7 @@ For a plain HTML page, download [gitbeam.js](docs/gitbeam.js) alongside your app
 
 - Live display supports 1 byte through 128 MiB. Single GIF export in the browser supports 1 byte through 1 MiB. The CLI splits larger transfers into multiple GIFs. Use either mode with filenames up to 66 UTF-8 bytes. Start small. Large GIFs take longer to generate and scan.
 - Each saved QR is 190 × 190 pixels. The grid is 950 × 950 pixels at 5 × 5 and 380 × 380 at 2 × 2. The screen slider scales the preview only. Actual throughput varies with encoding speed, camera resolution and focus. Live mode hashes in 1 MiB slices and generates frames on demand.
-- The tools process files locally. The GIF contains the file and filename in recoverable form. Anyone who sees it can copy it. There is no encryption.
+- The tools process files locally. The GIF contains the file and filename in recoverable form. Anyone who sees it can copy it. Ordinary transfers are readable by anyone with the GIF. Use [Protect](docs/protect.html) before encoding private files.
 - The SHA-256 check detects corruption. The sender supplies the digest, so only open files from sources you trust.
 - Offline access depends on browser storage. Clearing site data requires another online visit.
 - The [original Snake demo](https://github.com/RushikeshKatari/snakegame#offline-transfer) uses a different format. Use its [dedicated scanner](https://rushikeshkatari.github.io/snakegame/) for that GIF.
