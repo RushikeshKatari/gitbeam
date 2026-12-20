@@ -16,5 +16,9 @@
   "repository": "github:RushikeshKatari/gitbeam",
   "bin": {
     "gitbeam": "./cli.js"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "omggif": "1.0.10"
   }
 }

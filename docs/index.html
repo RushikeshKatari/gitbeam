@@ -6,7 +6,8 @@
 <title>GitBeam · Offline file transfer</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><i></i>GitBeam</a><nav aria-label="GitBeam tools"><a id="enc" href="encoder/">Encoder</a><a id="play" href="player/">Player</a><a id="dec" href="decoder/">Decoder</a></nav><div class="tools"><button id="promptOpen" aria-haspopup="dialog">Encoder prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Docs ↗</a></div></header>
+<style>header nav{grid-template-columns:repeat(4,1fr)}header nav a{padding-inline:clamp(5px,1.2vw,16px)}@media(max-width:420px){header nav a{font-size:12px}}</style>
+<header><a class="brand" href="./"><i></i>GitBeam</a><nav aria-label="GitBeam tools"><a id="enc" href="encoder/">Encoder</a><a id="play" href="player/">Player</a><a id="dec" href="decoder/">Decoder</a><a href="protect.html">Protect</a></nav><div class="tools"><button id="promptOpen" aria-haspopup="dialog">Encoder prompt</button><a class="docs" href="https://github.com/RushikeshKatari/gitbeam#developers">Docs ↗</a></div></header>
 <dialog id="promptBox" aria-labelledby="promptTitle">
 <div class="line"><small>GITBEAM / DEVELOPERS</small><button id="closePrompt" aria-label="Close prompt">×</button></div>
 <h2 id="promptTitle">Add GitBeam to your README</h2>
