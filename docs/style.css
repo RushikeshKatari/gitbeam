@@ -232,3 +232,12 @@ aside>.line:first-child option{color:#fff;background:#35413b}
 .player #playerHint:not(:empty){margin-bottom:10px}
 .player #actions #markdown.nextAction{background:var(--accent);border-color:var(--accent);white-space:normal}
 .player .dock #load.nextAction{white-space:normal}
+
+.unlockDialog{width:min(420px,92vw);padding:24px;background:#fff;color:#1b211e;border:0;border-radius:18px}
+.unlockDialog::backdrop{background:rgba(10,20,17,.64)}
+.unlockDialog h2{margin:0}
+.unlockDialog p{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.unlockDialog .fileName{font-weight:bold}
+.unlockDialog input{display:block;width:100%;padding:12px;border:1px solid #67746b;border-radius:8px;font-size:16px;margin:6px 0}
+.unlockDialog button[type=button]{background:#eef1ec;margin-top:8px}
+.unlockDialog [role=status]{color:#913509}

@@ -1,6 +1,6 @@
 // The build derives the cache key from the full set of UI files.
-const key='gitbeam-tools-protect-multipart-v2'
-const urls=['./protect.html','./protect.js','./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./multipart.js','./app.js','./gitbeam.js']
+const key='gitbeam-tools-auto-unlock-v3'
+const urls=['./protect.html','./protect.js','./unlock.js','./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./multipart.js','./app.js','./gitbeam.js']
 const absolute=path=>new URL(path,self.registration.scope)
 self.oninstall=e=>e.waitUntil((async()=>{
   const cache=await caches.open(key)
@@ -12,7 +12,7 @@ self.oninstall=e=>e.waitUntil((async()=>{
     if(!res.ok)throw Error('Cannot refresh '+path)
     if(path.endsWith('/')&&!(await res.clone().text()).includes('id="gridOptions"'))throw Error('Stale navigation')
     if(path==='./decoder/'&&!(await res.clone().text()).includes('id="importLink"'))throw Error('Stale decoder')
-    if(path==='./app.js'&&!(await res.clone().text()).includes('./multipart.js'))throw Error('Stale import controls')
+    if(path==='./app.js'&&!(await res.clone().text()).includes('./unlock.js'))throw Error('Stale import controls')
     if(path==='./gitbeam.js'&&!(await res.clone().text()).includes('if (receiver) return'))throw Error('Stale receiver')
     return [absolute(path),res]
   }))

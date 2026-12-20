@@ -1,10 +1,10 @@
 # GitBeam
 
-[Protect a file](https://rushikeshkatari.github.io/gitbeam/protect.html) · [Try the FileManager download](https://github.com/RushikeshKatari/FileManager#download-the-local-demo-with-gitbeam)
+[Protect a file](https://rushikeshkatari.github.io/gitbeam/protect.html) · [Try the FileManager download](https://github.com/RushikeshKatari/FileManager#download-filemanager-for-android)
 
 ## Optional password protection
 
-Encrypt a file in Protect, then select the downloaded `.gblock` file in Encoder. After recovery, open that file in Protect and decrypt with the same passphrase. Share the passphrase separately. Filenames remain visible. Keep the protected filename within 66 UTF-8 bytes. The tool uses AES-256-GCM and PBKDF2-SHA-256 with a random salt and nonce. Ordinary QR transfers are unencrypted.
+Encrypt a file in Protect, then select the downloaded `.gblock` file in Encoder. Follow the Decoder link and select **Load parts**. Once verified, GitBeam checks the recovered bytes for its GBLOCK01 envelope. Protected transfers prompt for the passphrase locally. Select **Unlock file** and then **Save file**. A wrong phrase can be retried without loading the GIFs again. You can also save the encrypted file and open it in Protect later. Ordinary transfers go directly to **Save file**. The Player displays frames and never needs your passphrase. Share the passphrase separately. Filenames remain visible. Keep the protected filename within 66 UTF-8 bytes. The tool uses AES-256-GCM and PBKDF2-SHA-256 with a random salt and nonce. Ordinary QR transfers are unencrypted.
 
 Run `node protect.test.mjs` for the encryption checks. With Node 24+ and `npm install`, use `node verify.mjs DIRECTORY TRUSTED_SHA256 OUTPUT_PATH` to verify single-QR GIF parts and recover a file without overwriting an existing one. Use a digest from a trusted source.
 

@@ -14,8 +14,8 @@ export async function transform(input,password,unlock){
  if(unlock)return new Blob([await crypto.subtle.decrypt(params,key,bytes.slice(36))])
  return new Blob([magic,salt,iv,await crypto.subtle.encrypt(params,key,bytes)])
 }
-if(typeof document!=='undefined'){
- const form=document.querySelector('form')
+if(typeof document!=='undefined' && document.querySelector('form input[name=pass]')){
+ const form=document.querySelector('form input[name=pass]').form
  form.onsubmit=async event=>{
   event.preventDefault()
   const file=form.elements.source.files[0],unlock=event.submitter.value==='unlock'
