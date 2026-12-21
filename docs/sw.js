@@ -1,5 +1,5 @@
 // The build derives the cache key from the full set of UI files.
-const key='gitbeam-tools-auto-unlock-v3'
+const key='gitbeam-tools-filemanager-ios-v4'
 const urls=['./protect.html','./protect.js','./unlock.js','./','./player/','./player.js','./encoder/','./decoder/','./style.css','./live.js','./multipart.js','./app.js','./gitbeam.js']
 const absolute=path=>new URL(path,self.registration.scope)
 self.oninstall=e=>e.waitUntil((async()=>{
@@ -25,6 +25,7 @@ self.onactivate=e=>e.waitUntil((async()=>{
 })())
 self.onfetch=e=>{
   const url=new URL(e.request.url)
+  if(url.href.startsWith(absolute('./filemanager/').href))return
   if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return
   if(url.pathname.endsWith('/index.html'))url.pathname=url.pathname.slice(0,-10)
   e.respondWith(caches.open(key).then(async c=>(await c.match(url,{ignoreSearch:true}))||fetch(e.request)))

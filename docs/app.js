@@ -8,6 +8,8 @@ if (f && t('importLink')) {
   D.addEventListener('click', () => D.classList.remove('nextAction'))
   function prefillManifest() {
     const link = new URLSearchParams(location.hash.slice(1)).get('url')
+    const ios = t('iosFileManager')
+    if (ios) ios.hidden = link !== 'https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/transfer.json'
     if (link && !imports && !d.total) t('manifestLink').value = link
     guideImport()
   }
