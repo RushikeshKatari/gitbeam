@@ -1,4 +1,4 @@
-const version="fm-offline-30259026c538dc72", files=["index.html","manifest.webmanifest","icon.png","assets/index-BPyCuX1E.js","assets/main-Bd8putgo.css","assets/main-eMuXnBLV.js"];
+const version="fm-offline-53c6414d7a029e5b", files=["index.html","manifest.webmanifest","icon.png","assets/index-ywRyYdzZ.js","assets/main--Sbq5pEw.css","assets/main-sJ1Tg1ZI.js"];
 self.addEventListener('install', event=>event.waitUntil((async()=>{
   const cache=await caches.open(version)
   await cache.addAll(files.map(name=>new Request(new URL(name,self.registration.scope),{cache:'reload'})))
