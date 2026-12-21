@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rushikesh Katari | Interview demo</title>
+<style>body{font:18px/1.6 system-ui;max-width:36rem;margin:10vh auto;padding:1rem;color:#102e43}a{color:#00665e;display:block;padding:.4rem}</style>
+<h1>GitBeam &amp; FileManager</h1>
+<a href="./Interview-QR.pdf">Open both interview sheets</a>
+<nav></nav>
+<script type="module">
+import {links} from './links.js'
+const route=location.hash.slice(1)
+if(Object.hasOwn(links,route))location.replace(links[route])
+for(const [name,url] of Object.entries(links)){
+ const a=document.createElement('a')
+ a.href=url
+ a.textContent=name
+ document.querySelector('nav').append(a)
+}
+</script></html>

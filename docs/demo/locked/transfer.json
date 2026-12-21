@@ -1,0 +1,12 @@
+{
+  "name": "Interview.txt.gblock",
+  "bytes": 179,
+  "sha256": "6e2213262a250b893d6354dc55ba4c67f0b6df68bde907eeef6b91f5d281f478",
+  "parts": [
+    {
+      "file": "part-001.gif",
+      "frames": 2,
+      "sha256": "679e6c36d47a03bfbbdcdda51df3b439018e9bd80dd728328a31da5a37880c1f"
+    }
+  ]
+}
