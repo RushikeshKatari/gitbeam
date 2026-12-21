@@ -2,6 +2,15 @@
 
 [Protect a file](https://rushikeshkatari.github.io/gitbeam/protect.html) · [Try the FileManager download](https://github.com/RushikeshKatari/FileManager#download-filemanager-for-android)
 
+## Interview demo
+
+[Print the two A4 sheets](https://rushikeshkatari.github.io/gitbeam/demo/Interview-QR.pdf) · [All demo links](https://rushikeshkatari.github.io/gitbeam/demo/)
+
+1. Open [Quick transfer](https://rushikeshkatari.github.io/gitbeam/demo/#quick) and choose **Load parts**. Decoder reads the manifest, checks the GIFs, rebuilds hello.txt and compares its SHA-256 digest with the manifest. Choose **Save file**. Use a trusted independent digest to verify an unfamiliar source.
+2. Try the [encrypted example](https://rushikeshkatari.github.io/gitbeam/demo/#protected) with the public demo phrase `GitBeam-Demo1`. A wrong phrase leaves the message locked. Retry without fetching the GIF again. The [test repository](https://github.com/RushikeshKatari/test) has an eight-part video.
+3. Display the [original Snake animation](https://github.com/RushikeshKatari/snakegame#offline-transfer) on a laptop. On a phone use its [dedicated scanner](https://rushikeshkatari.github.io/snakegame/). Aim at all four changing codes. Repeated frames let the scanner collect missing data.
+4. Try the [FileManager browser demo](https://rushikeshkatari.github.io/gitbeam/filemanager/). Select DEMO-ATTENDER or scan the matching role on sheet two. Windows and macOS use the same Node.js ZIP. Android uses the APK. Both downloads are unencrypted.
+
 ## Optional password protection
 
 Encrypt a file in Protect, then select the downloaded `.gblock` file in Encoder. Follow the Decoder link and select **Load parts**. Once verified, GitBeam checks the recovered bytes for its GBLOCK01 envelope. Protected transfers prompt for the passphrase locally. Select **Unlock file** and then **Save file**. A wrong phrase can be retried without loading the GIFs again. You can also save the encrypted file and open it in Protect later. Ordinary transfers go directly to **Save file**. The Player displays frames and never needs your passphrase. Share the passphrase separately. Filenames remain visible. Keep the protected filename within 66 UTF-8 bytes. The tool uses AES-256-GCM and PBKDF2-SHA-256 with a random salt and nonce. Ordinary QR transfers are unencrypted.
